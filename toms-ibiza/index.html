@@ -4,155 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tom's Ibiza</title>
-<meta name="description" content="Tom's Ibiza: die mobile Cocktailbar von Tom und Jürgen aus Walldorf. Termine, Events und Anfragen.">
+<meta name="description" content="Tom's Ibiza: die mobile Cocktailbar von Tom und Jürgen aus Walldorf. Termine und Anfragen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: entspannt, sommerlich, direkt, wie ein Gespräch an der Theke
-IDEA: ein Abend am Strand, der Trailer steht mit offener Klappe da
-PICTURE: Lowpoly-3D-Szene, Trailer, Palmen, Lichterkette, Meer im Sonnenuntergang
-COLOUR and TYPE: tiefes Meerblau, Sonnenorange, Sand; DM Serif Display + Outfit
-LAYOUT: Vollbild-Szene mit Titel unten links, dann Termine, Über uns, Anfragen
+VOICE: knapp, selbstbewusst, Bar statt Strandparty
+IDEA: ein Veranstaltungsplakat, der Trailer steht davor wie auf einem Produktfoto
+PICTURE: 3D-Trailer, frei gestellt auf roter Fläche, überlappt den riesigen Namen
+COLOUR and TYPE: Bitter-Rot, Kalkweiß, fast Schwarz; Archivo extra-schmal + normal
+LAYOUT: Plakat-Hero, dann Termine als Liste mit Linien, Text zweispaltig, Anfrage dunkel
 */
-:root{color-scheme:light dark;--sea:#0f2f4a;--sun:#ff8a3d;--sand:light-dark(#f7ecd9,#14283b);--ink:light-dark(#10263a,#f7ecd9);--soft:light-dark(#5a6a78,#a9b8c6);--card:light-dark(#fffaf1,#1a3550);--line:light-dark(#e6d6bb,#24435f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--red:#d7261e;--lime:#f3efe6;--ink:#151413;--mute:#6d6862;--rule:#151413}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--lime);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,5vw,48px)}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.x{padding-inline:max(4vw,16px)}
+.cond{font-stretch:62%;font-weight:800;line-height:.84;letter-spacing:-.01em}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px);color:#fff7ea;transition:background .3s}
-nav.solid{background:rgba(15,47,74,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-nav .logo{font:400 24px 'DM Serif Display',serif;text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:4px;flex-wrap:wrap}
-nav .links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-nav .links a:hover{background:rgba(255,255,255,.12)}
+/* top bar */
+.top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;color:var(--lime);font-size:15px}
+.top nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
 
-.hero{position:relative;height:min(100svh,920px);min-height:560px;background:#1d3b6e;color:#fff7ea;overflow:hidden}
+/* hero */
+.hero{position:relative;background:var(--red);color:var(--lime);height:min(100svh,940px);min-height:620px;overflow:hidden}
+.hero h1{position:absolute;left:0;right:0;top:15%;margin:0;text-align:center;font-size:clamp(120px,19.5vw,330px);white-space:nowrap}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .copy{position:absolute;left:max(5vw,16px);bottom:clamp(28px,7vh,72px);max-width:560px;text-shadow:0 2px 24px rgba(10,20,40,.45)}
-.hero h1{font-size:clamp(56px,10vw,112px)}
-.hero p{font-size:clamp(17px,2vw,20px);margin:12px 0 24px;max-width:30em}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;text-shadow:none;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.main{background:var(--sun);color:#10263a}
-.btn.ghost{background:rgba(255,247,234,.16);color:#fff7ea;border:1.5px solid rgba(255,247,234,.6)}
-.btn.dark{background:var(--ink);color:var(--sand)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero .foot{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-block:24px;border-top:1px solid rgba(243,239,230,.45);margin-inline:max(4vw,16px);padding-inline:0}
+.hero .foot p{margin:0;max-width:28em}
+.down{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.down span{display:inline-block;transition:transform .3s}
+.down:hover span{transform:translateY(3px)}
 
-.dates{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
-.dates li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
-.dates .when{font:400 clamp(26px,3.4vw,36px)/1 'DM Serif Display',serif;color:var(--sun);white-space:nowrap}
-.dates .what{font-weight:700;font-size:19px}
-.dates .where{color:var(--soft);display:block;font-weight:400;font-size:16px}
-.dates .time{color:var(--soft);white-space:nowrap}
-.note{color:var(--soft);font-size:14px;margin-top:16px}
+/* sections */
+section{padding-block:clamp(56px,8vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 32px;align-items:end;margin-bottom:36px}
+.head h2{margin:0;font-size:clamp(56px,8vw,112px)}
+.head p{margin:0;color:var(--mute);max-width:34em;justify-self:end}
 
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.about p{max-width:34em}
-.people{display:grid;gap:16px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.person h3{margin:0 0 4px;font:400 28px 'DM Serif Display',serif}
-.person p{margin:0;color:var(--soft)}
+.dates{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.dates li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule)}
+.dates .when{font-size:clamp(34px,4.4vw,56px);white-space:nowrap}
+.dates .when.open{color:var(--mute)}
+.dates .what{font-size:clamp(20px,2.2vw,26px);font-weight:600}
+.dates .what small{display:block;font-size:16px;font-weight:400;color:var(--mute)}
 
-.book{background:var(--sea);color:#fff7ea}
-.book .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.book p{color:#cfdbe6;max-width:32em}
-.occ{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;padding:0;list-style:none}
-.occ li{padding:8px 16px;border-radius:999px;background:rgba(255,247,234,.1);font-weight:600;font-size:15px}
-.social{display:grid;gap:12px}
-.social a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-radius:18px;background:rgba(255,247,234,.08);border:1px solid rgba(255,247,234,.18);text-decoration:none;font-weight:700;font-size:18px;transition:background .2s}
-.social a:hover{background:rgba(255,247,234,.16)}
-.social small{display:block;font-weight:400;font-size:15px;color:#cfdbe6}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 32px;border-top:2px solid var(--rule);padding-top:28px}
+.about h2{margin:0;font-size:clamp(56px,8vw,112px)}
+.lead{font-size:clamp(22px,2.6vw,32px);line-height:1.3;font-weight:400;margin:0 0 40px;max-width:24em;text-wrap:pretty}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}
+.duo div{border-top:1px solid var(--rule);padding-top:14px}
+.duo b{display:block;font-size:44px;font-stretch:62%;font-weight:800;line-height:1}
+.duo p{margin:8px 0 0;color:var(--mute)}
 
-footer{padding:32px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.ask{background:var(--ink);color:var(--lime)}
+.ask .head p{color:#b9b2a8}
+.ask .head h2 em{font-style:normal;color:var(--red)}
+.links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--lime)}
+.links a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px 0;text-decoration:none;border-bottom:1px solid rgba(243,239,230,.35)}
+.links a:first-child{padding-right:32px;border-right:1px solid rgba(243,239,230,.35)}
+.links a:last-child{padding-left:32px}
+.links strong{font-size:clamp(40px,5vw,72px);font-stretch:62%;font-weight:800;line-height:.9;transition:color .2s}
+.links a:hover strong{color:var(--red)}
+.links span{color:#b9b2a8}
+.occ{margin:28px 0 0;color:#b9b2a8;max-width:40em}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px;font-size:14px;color:var(--mute)}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 
-@media(max-width:760px){.about,.book .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .head,.about{grid-template-columns:minmax(0,1fr)}
+  .head p{justify-self:start}
+  .links{grid-template-columns:minmax(0,1fr)}
+  .links a:first-child{padding-right:0;border-right:0}.links a:last-child{padding-left:0}
+  .hero .foot{grid-template-columns:minmax(0,1fr) auto}.hero .foot .where{display:none}
+}
 @media(max-width:600px){
-  nav .links a:not(.ig){display:none}
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero canvas{position:relative;height:62svh;min-height:340px}
-  .hero .copy{position:relative;left:auto;bottom:auto;padding:24px 16px 36px;background:#0f2f4a;text-shadow:none}
+  .top nav a:not(.ig){display:none}
+  .hero{height:auto;min-height:0;padding-bottom:0}
+  .hero h1{position:relative;top:auto;padding-top:84px;font-size:36vw;white-space:normal;line-height:.8}
+  .hero canvas{position:relative;height:46svh;min-height:300px;margin-top:-26vw}
+  .hero .foot{position:relative;grid-template-columns:minmax(0,1fr)}
   .dates li{grid-template-columns:minmax(0,1fr)}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo div+div{margin-top:24px}
 }
 </style>
 </head>
 <body>
-<nav id="nav">
-  <a class="logo" href="#top">Tom's Ibiza</a>
-  <div class="links">
-    <a href="#termine">Termine</a>
-    <a href="#ueber-uns">Über uns</a>
-    <a href="#anfragen">Anfragen</a>
-    <a class="ig" href="https://www.instagram.com/toms.ibiza/" rel="noopener">Instagram</a>
-  </div>
-</nav>
-
 <header class="hero" id="top">
-  <canvas id="scene" aria-label="Lowpoly-Szene: der Cocktail-Trailer von Tom's Ibiza am Strand bei Sonnenuntergang"></canvas>
-  <div class="copy">
-    <h1>Tom's Ibiza</h1>
-    <p>Die mobile Cocktailbar von Tom und Jürgen. Mit dem Trailer kommen wir zu After Works, Festen und Feiern in und um Walldorf.</p>
-    <div class="btns">
-      <a class="btn main" href="#termine">Nächste Termine</a>
-      <a class="btn ghost" href="#anfragen">Trailer anfragen</a>
-    </div>
+  <div class="top x">
+    <a href="#top"><b>Tom's Ibiza</b></a>
+    <nav>
+      <a href="#termine">Termine</a>
+      <a href="#wir">Über uns</a>
+      <a href="#anfragen">Anfragen</a>
+      <a class="ig" href="https://www.instagram.com/toms.ibiza/" rel="noopener">Instagram ↗</a>
+    </nav>
+  </div>
+  <h1 class="cond">Tom's Ibiza</h1>
+  <canvas id="scene" aria-label="3D-Modell des Cocktail-Trailers von Tom's Ibiza"></canvas>
+  <div class="foot">
+    <p>Mobile Cocktailbar. Tom und Jürgen bringen den Trailer zu After Works, Festen und Feiern.</p>
+    <p class="where">Walldorf und Umgebung</p>
+    <a class="down" href="#termine">Nächste Termine <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 
 <main>
-<section class="band" id="termine">
-  <div class="wrap">
-    <h2>Hier steht der Trailer</h2>
-    <ul class="dates" id="dates"></ul>
-    <p class="note">Termine können sich kurzfristig ändern. Aktuelles steht immer auf <a href="https://www.instagram.com/toms.ibiza/" rel="noopener">Instagram</a>.</p>
+<section class="x" id="termine">
+  <div class="head">
+    <h2 class="cond">Termine</h2>
+    <p>Wo der Trailer als Nächstes steht. Kurzfristige Änderungen stehen auf <a href="https://www.instagram.com/toms.ibiza/" rel="noopener">Instagram</a>.</p>
+  </div>
+  <ul class="dates" id="dates"></ul>
+</section>
+
+<section class="x" id="wir" style="padding-top:0">
+  <div class="about">
+    <h2 class="cond">Wir</h2>
+    <div>
+      <p class="lead">Viele in Walldorf kennen Tom noch aus der Cocktailbar Ibiza in der Schwetzinger Straße. Die Bar gibt es so nicht mehr. Die Cocktails schon, jetzt auf Rädern.</p>
+      <div class="duo">
+        <div><b>Tom</b><p>Steht hinter der Theke und mixt.</p></div>
+        <div><b>Jürgen</b><p>Hat den Trailer zusammen mit Tom auf die Straße gebracht.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="ueber-uns" style="padding-top:0">
-  <div class="wrap about">
-    <div>
-      <h2>Zwei Leute, ein Trailer</h2>
-      <p>Viele in Walldorf kennen Tom noch aus der Cocktailbar Ibiza in der Schwetzinger Straße. Die Bar gibt es so nicht mehr, die Cocktails schon. Heute fährt Tom zusammen mit Jürgen einen eigenen Trailer und baut die Theke dort auf, wo gefeiert wird.</p>
-    </div>
-    <div class="people">
-      <div class="person"><h3>Tom</h3><p>Mixt seit Jahrzehnten Cocktails in Walldorf.</p></div>
-      <div class="person"><h3>Jürgen</h3><p>Hat den Trailer mit Tom auf die Räder gestellt.</p></div>
-    </div>
+<section class="x ask" id="anfragen">
+  <div class="head">
+    <h2 class="cond">Euer Fest,<br>unsere <em>Bar</em></h2>
+    <p>Schreibt uns Datum, Ort und ungefähre Gästezahl. Wir melden uns mit allem Weiteren.</p>
   </div>
-</section>
-
-<section class="band book" id="anfragen">
-  <div class="wrap grid">
-    <div>
-      <h2>Den Trailer zu euch holen</h2>
-      <p>Ihr plant ein Fest und wollt eine Cocktailbar dabei haben? Schreibt uns mit Datum, Ort und ungefährer Gästezahl. Wir melden uns.</p>
-      <ul class="occ"><li>Firmenfeier</li><li>After Work</li><li>Geburtstag</li><li>Hochzeit</li><li>Vereinsfest</li></ul>
-    </div>
-    <div class="social">
-      <a href="https://www.instagram.com/toms.ibiza/" rel="noopener"><span>Instagram<small>@toms.ibiza, Nachricht schreiben</small></span><span aria-hidden="true">→</span></a>
-      <a href="https://www.facebook.com/cocktailbaribiza/" rel="noopener"><span>Facebook<small>Cocktailbar Ibiza</small></span><span aria-hidden="true">→</span></a>
-    </div>
+  <div class="links">
+    <a href="https://www.instagram.com/toms.ibiza/" rel="noopener"><strong>Instagram</strong><span>@toms.ibiza ↗</span></a>
+    <a href="https://www.facebook.com/cocktailbaribiza/" rel="noopener"><strong>Facebook</strong><span>Cocktailbar Ibiza ↗</span></a>
   </div>
+  <p class="occ">Zum Beispiel für Firmenfeiern, After Works, Geburtstage, Hochzeiten oder Vereinsfeste.</p>
 </section>
 </main>
 
-<footer>
-  <span>© <span id="year"></span> Tom's Ibiza · Walldorf</span>
+<footer class="x">
+  <span>© <span id="year"></span> Tom's Ibiza, Walldorf</span>
   <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
 </footer>
 
 <script>
-// ---- Termine hier pflegen: neueste unten, vergangene werden automatisch ausgeblendet ----
-// date: 'JJJJ-MM-TT' oder leer lassen, wenn der Termin noch nicht feststeht
+// ---- Termine hier pflegen. date: 'JJJJ-MM-TT' oder leer, wenn noch offen. Vergangene werden ausgeblendet. ----
 const TERMINE = [
   { date: '', what: 'After Work', where: 'Walldorf', time: '' },
 ];
@@ -160,15 +165,13 @@ const TERMINE = [
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const parse = d => { const [y, m, t] = d.split('-').map(Number); return new Date(y, m - 1, t); };
-  const fmt = d => parse(d).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+  const fmt = d => parse(d).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const day = d => parse(d).toLocaleDateString('de-DE', { weekday: 'long' });
   const list = TERMINE.filter(t => !t.date || parse(t.date) >= today);
   document.getElementById('dates').innerHTML = list.length ? list.map(t =>
-    `<li><span class="when">${t.date ? esc(fmt(t.date)) : 'Termin folgt'}</span><span class="what">${esc(t.what)}<span class="where">${esc(t.where)}</span></span><span class="time">${esc(t.time)}</span></li>`
-  ).join('') : '<li><span class="what">Gerade keine Termine eingetragen. Schaut auf Instagram vorbei.</span></li>';
+    `<li><span class="when cond${t.date ? '' : ' open'}">${t.date ? esc(fmt(t.date)) : 'Folgt'}</span><span class="what">${esc(t.what)}<small>${[t.where, t.date && day(t.date), t.time].filter(Boolean).map(esc).join(', ')}</small></span></li>`
+  ).join('') : '<li><span class="what">Gerade nichts eingetragen.<small>Schaut auf Instagram vorbei.</small></span></li>';
   document.getElementById('year').textContent = new Date().getFullYear();
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 }
 </script>
 
@@ -177,238 +180,142 @@ const TERMINE = [
 </script>
 <script type="module">
 import * as THREE from 'three';
-
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seed = 11;
-const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const R = (a, b) => a + rnd() * (b - a);
-
 const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xf3a06a, 25, 95);
-const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
 
 const mats = {};
-const mat = (c, o = {}) => mats[c + JSON.stringify(o)] ||= new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.85, ...o });
-function mesh(geo, m, x = 0, y = 0, z = 0, parent = scene) {
+const mat = (c, o = {}) => mats[c + JSON.stringify(o)] ||= new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.7, ...o });
+function mesh(geo, m, x = 0, y = 0, z = 0, parent) {
   const o = new THREE.Mesh(geo, typeof m === 'number' ? mat(m) : m);
   o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
 }
-const group = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
-function jitter(geo, a, keepY = false) {
-  const p = geo.attributes.position, h = {};
-  for (let i = 0; i < p.count; i++) {
-    const k = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join();
-    h[k] ||= [R(-a, a), keepY ? 0 : R(-a, a), R(-a, a)];
-    p.setXYZ(i, p.getX(i) + h[k][0], p.getY(i) + h[k][1], p.getZ(i) + h[k][2]);
-  }
-  geo.computeVertexNormals(); return geo;
-}
+const group = (x, y, z, parent) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 
-// sky + sun
-const sky = new THREE.ShaderMaterial({
-  side: THREE.BackSide, depthWrite: false, fog: false,
-  uniforms: { top: { value: new THREE.Color(0x1d3b6e) }, mid: { value: new THREE.Color(0xf08a6e) }, bottom: { value: new THREE.Color(0xffb36b) } },
-  vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: 'uniform vec3 top,mid,bottom; varying vec3 p; void main(){ float h = p.y; vec3 c = h < .12 ? mix(bottom, mid, smoothstep(-.02,.12,h)) : mix(mid, top, smoothstep(.1,.35,h)); gl_FragColor = vec4(c,1.); }'
-});
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(150, 32, 16), sky));
-const sunDisc = mesh(new THREE.CircleGeometry(9, 24), new THREE.MeshBasicMaterial({ color: 0xffe0a0, fog: false }), -14, 6, -120);
-sunDisc.castShadow = false;
+// light: soft studio
+scene.add(new THREE.HemisphereLight(0xfff4e8, 0x7a2018, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(-5, 9, 6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 });
+key.shadow.radius = 6; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffd6c0, 0.9); rim.position.set(6, 4, -6); scene.add(rim);
 
-scene.add(new THREE.HemisphereLight(0xffc7a0, 0x2a4a6a, 0.9));
-const sun = new THREE.DirectionalLight(0xffa868, 2.6);
-sun.position.set(-10, 9, -14);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 60 });
-sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
-scene.add(sun);
-const fill = new THREE.DirectionalLight(0x8fb4ff, 0.5); fill.position.set(8, 6, 10); scene.add(fill);
-
-// sea
-const seaGeo = new THREE.PlaneGeometry(260, 260, 70, 70); seaGeo.rotateX(-Math.PI / 2);
-const seaBase = Float32Array.from(seaGeo.attributes.position.array);
-const sea = mesh(seaGeo, new THREE.MeshStandardMaterial({ color: 0x2a7aa0, flatShading: true, roughness: 0.25, metalness: 0.2 }), 0, -0.05, 0);
-sea.castShadow = false;
-
-// beach
-mesh(jitter(new THREE.CylinderGeometry(11, 16, 1, 18, 2), 0.35, true), 0xeccf9c, 0, -0.3, -1).castShadow = false;
-for (let i = 0; i < 14; i++) { const a = R(0, 6.28), r = R(4, 10); mesh(new THREE.DodecahedronGeometry(R(0.08, 0.2), 0), 0xd9b98a, Math.cos(a) * r, 0.22, Math.sin(a) * r - 1); }
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.28 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
 // trailer
-const trailer = group(0.4, 0, -0.6);
-const body = new THREE.Shape(), L = 3.8, H = 2.1, r = 0.55;
+const T = new THREE.Group(); scene.add(T);
+const L = 3.8, H = 2.1, r = 0.6, body = new THREE.Shape();
 body.moveTo(-L / 2 + r, 0); body.lineTo(L / 2 - r, 0); body.quadraticCurveTo(L / 2, 0, L / 2, r);
 body.lineTo(L / 2, H - r); body.quadraticCurveTo(L / 2, H, L / 2 - r, H); body.lineTo(-L / 2 + r, H);
 body.quadraticCurveTo(-L / 2, H, -L / 2, H - r); body.lineTo(-L / 2, r); body.quadraticCurveTo(-L / 2, 0, -L / 2 + r, 0);
-const bodyGeo = new THREE.ExtrudeGeometry(body, { depth: 2, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 1, curveSegments: 3 });
+const bodyGeo = new THREE.ExtrudeGeometry(body, { depth: 2, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.07, bevelSegments: 1, curveSegments: 4 });
 bodyGeo.translate(0, 0, -1);
-mesh(bodyGeo, 0xf6f0e4, 0, 0.55, 0, trailer);
-mesh(new THREE.BoxGeometry(L - 0.3, 0.42, 0.04), 0x1fa3a6, 0, 0.82, 1.07, trailer);
-mesh(new THREE.BoxGeometry(L - 0.3, 0.42, 0.04), 0x1fa3a6, 0, 0.82, -1.07, trailer);
-// open hatch: dark interior, shelves, bottles
-mesh(new THREE.BoxGeometry(2.7, 1.0, 0.04), 0x3a2418, 0, 1.75, 1.06, trailer).castShadow = false;
-mesh(new THREE.BoxGeometry(2.6, 0.05, 0.12), 0x8a5a36, 0, 1.92, 1.1, trailer);
-const bottleCols = [0x2e8b57, 0xc0392b, 0xf1c40f, 0x7fb3d5, 0x8e44ad, 0xe67e22, 0x16a085, 0xd35400];
-for (let i = 0; i < 11; i++) {
-  const b = group(-1.15 + i * 0.23, 1.95, 1.1, trailer);
-  const glass = new THREE.MeshStandardMaterial({ color: bottleCols[i % 8], flatShading: true, roughness: 0.2, emissive: bottleCols[i % 8], emissiveIntensity: 0.25 });
-  mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.26, 6), glass, 0, 0.13, 0, b);
-  mesh(new THREE.CylinderGeometry(0.025, 0.04, 0.12, 5), glass, 0, 0.32, 0, b);
+mesh(bodyGeo, 0xf3efe6, 0, 0.55, 0, T);
+for (const z of [1.075, -1.075]) mesh(new THREE.BoxGeometry(L - 0.4, 0.07, 0.02), 0xd7261e, 0, 1.0, z, T);
+mesh(new THREE.BoxGeometry(L + 0.1, 0.12, 2.1), 0x2a2826, 0, 0.5, 0, T);
+// hatch
+mesh(new THREE.BoxGeometry(2.7, 1.0, 0.04), 0x24201d, 0, 1.78, 1.06, T).castShadow = false;
+mesh(new THREE.BoxGeometry(2.6, 0.04, 0.12), 0x6e5a48, 0, 1.94, 1.1, T);
+const glassCols = [0x3c6e4f, 0x9a2a22, 0xc9a24a, 0xd9d4c8, 0x5b4a3c, 0xb7562a];
+for (let i = 0; i < 12; i++) {
+  const c = glassCols[i % 6], gm = mat(c, { roughness: 0.25 }), b = group(-1.2 + i * 0.218, 1.96, 1.1, T), h = i % 3 ? 0.24 : 0.3;
+  mesh(new THREE.CylinderGeometry(0.055, 0.065, h, 7), gm, 0, h / 2, 0, b);
+  mesh(new THREE.CylinderGeometry(0.022, 0.035, 0.1, 6), gm, 0, h + 0.05, 0, b);
 }
-// awning flap with stripes
-const flap = group(0, 2.28, 1.08, trailer); flap.rotation.x = -0.38;
-for (let i = 0; i < 7; i++) mesh(new THREE.BoxGeometry(0.42, 0.04, 1.2), i % 2 ? 0xf6f0e4 : 0x1fa3a6, -1.26 + i * 0.42, 0, 0.6, flap);
-for (const x of [-1.35, 1.35]) { const s = mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.2, 4), 0x555555, x, 0, 0.9, flap); s.rotation.x = 0.5; s.position.y = -0.45; s.position.z = 0.8; }
-// counter
-mesh(new THREE.BoxGeometry(2.9, 0.1, 0.5), 0x9c6a3e, 0, 1.25, 1.3, trailer);
-const drinks = [[-0.9, 0xff6b4a], [-0.45, 0x9be36a], [0.1, 0xffc34a], [0.6, 0xff4f8b], [1.05, 0x6ad3ff]];
-const drinkMats = [];
-for (const [x, c] of drinks) {
-  const g = group(x, 1.3, 1.35, trailer);
-  const dm = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.5, flatShading: true, roughness: 0.3 });
-  drinkMats.push(dm);
-  mesh(new THREE.CylinderGeometry(0.1, 0.07, 0.22, 7), dm, 0, 0.11, 0, g);
-  mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.03, 7), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.5 }), 0, 0.235, 0, g);
-  const straw = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 4), 0xffffff, 0.04, 0.3, 0, g); straw.rotation.z = -0.3;
-  mesh(new THREE.SphereGeometry(0.04, 5, 4), 0xf1c40f, -0.08, 0.24, 0.04, g);
-}
-const barLight = new THREE.PointLight(0xffb070, 6, 6, 1.4); barLight.position.set(0, 2.1, 1.6); trailer.add(barLight);
-// wheels, drawbar, jack
-for (const x of [-0.7, 0.7]) for (const z of [-1.08, 1.08]) {
-  const w = mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.22, 10), 0x2a2a2a, x, 0.36, z, trailer); w.rotation.x = Math.PI / 2;
-  const hub = mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.24, 8), 0xdedede, x, 0.36, z, trailer); hub.rotation.x = Math.PI / 2;
-}
-const bar = mesh(new THREE.BoxGeometry(1.3, 0.1, 0.1), 0x444444, -2.5, 0.55, 0, trailer);
-mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 6), 0x444444, -2.9, 0.3, 0, trailer);
-// sign on roof (canvas texture)
-const signCanvas = document.createElement('canvas'); signCanvas.width = 512; signCanvas.height = 128;
-const signTex = new THREE.CanvasTexture(signCanvas); signTex.colorSpace = THREE.SRGBColorSpace;
-function drawSign() {
-  const g = signCanvas.getContext('2d');
-  g.fillStyle = '#0f2f4a'; g.fillRect(0, 0, 512, 128);
-  g.strokeStyle = '#ff8a3d'; g.lineWidth = 6; g.strokeRect(8, 8, 496, 112);
-  g.fillStyle = '#fff3dc'; g.font = '64px "DM Serif Display", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText("Tom's Ibiza", 256, 68); signTex.needsUpdate = true;
-}
-drawSign(); document.fonts?.load('64px "DM Serif Display"').then(drawSign).catch(() => {});
-const sign = group(0, 3.15, 0, trailer);
-mesh(new THREE.BoxGeometry(2.3, 0.6, 0.08), 0x0f2f4a, 0, 0, 0, sign);
-mesh(new THREE.PlaneGeometry(2.24, 0.56), new THREE.MeshStandardMaterial({ map: signTex, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.35 }), 0, 0, 0.045, sign).castShadow = false;
-for (const x of [-0.8, 0.8]) mesh(new THREE.BoxGeometry(0.06, 0.4, 0.06), 0x444444, x, -0.45, 0, sign);
-
-// stools
-for (const x of [-0.8, 0.5]) {
-  const s = group(x + 0.4, 0, 1.5);
-  mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.8, 6), 0x7a5232, 0, 0.4, 0, s);
-  mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.08, 10), 0x9c6a3e, 0, 0.82, 0, s);
-  mesh(new THREE.TorusGeometry(0.17, 0.02, 4, 10), 0x7a5232, 0, 0.3, 0, s).rotation.x = Math.PI / 2;
-}
-
-// palms
-const palms = [];
-function palm(x, z, h, lean, rotY) {
-  const p = group(x, 0, z); p.rotation.y = rotY;
-  let y = 0, px = 0; const segs = 7;
-  for (let i = 0; i < segs; i++) {
-    const t = i / segs, seg = h / segs;
-    const m = mesh(new THREE.CylinderGeometry(0.17 - t * 0.06, 0.2 - t * 0.06, seg * 1.05, 6), i % 2 ? 0x8a6440 : 0x9c7450, px, y + seg / 2, 0, p);
-    m.rotation.z = -lean * (t + 0.3);
-    px += Math.sin(lean * (t + 0.3)) * seg; y += Math.cos(lean * (t + 0.3)) * seg;
-  }
-  const crown = group(px, y, 0, p);
-  for (let i = 0; i < 8; i++) {
-    const leaf = group(0, 0, 0, crown); leaf.rotation.y = i / 8 * Math.PI * 2 + R(-0.2, 0.2);
-    const l = mesh(jitter(new THREE.BoxGeometry(0.55, 0.04, 2.1, 1, 1, 3), 0.05), i % 2 ? 0x3f8f4a : 0x56a552, 0, 0, 1, leaf);
-    const pos = l.geometry.attributes.position;
-    for (let k = 0; k < pos.count; k++) { const zz = pos.getZ(k) + 1.05; pos.setY(k, pos.getY(k) - zz * zz * 0.22); pos.setX(k, pos.getX(k) * (1 - zz / 2.6)); }
-    l.geometry.computeVertexNormals();
-    leaf.rotation.x = R(-0.15, 0.2);
-  }
-  for (let i = 0; i < 3; i++) mesh(new THREE.SphereGeometry(0.12, 5, 4), 0x6b4a2a, Math.cos(i * 2) * 0.15, -0.12, Math.sin(i * 2) * 0.15, crown);
-  p.userData = { crown, ph: R(0, 6) }; palms.push(p);
-  return crown.getWorldPosition(new THREE.Vector3());
-}
-const palmTop = palm(3.6, -0.2, 4.6, 0.35, -0.3);
-palm(-4.4, -2.4, 5.4, 0.25, Math.PI - 0.4);
-palm(-6.8, 1.2, 3.8, 0.4, Math.PI + 0.3);
-palm(6.6, -3.5, 5, 0.2, 0.2);
-
-// surfboard + parasol
-const board = mesh(new THREE.SphereGeometry(1, 10, 6), 0xff8a3d, 4.05, 0.95, 0.5); board.scale.set(0.28, 1.05, 0.06); board.rotation.z = -0.25;
-const para = group(-5.6, 0, 0.6);
-mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.4, 5), 0xf6f0e4, 0, 1.2, 0, para).rotation.z = 0.12;
-for (let i = 0; i < 8; i++) {
-  const c = mesh(new THREE.ConeGeometry(1.4, 0.45, 8, 1, true, i / 8 * Math.PI * 2, Math.PI / 4), i % 2 ? 0xf6f0e4 : 0xff8a3d, 0.14, 2.45, 0, para);
-  c.material = c.material.clone(); c.material.side = THREE.DoubleSide;
-}
-const towel = mesh(new THREE.BoxGeometry(0.9, 0.02, 1.8), 0x1fa3a6, -4.6, 0.22, 2.2); towel.rotation.y = 0.4;
-
-// string lights between trailer awning and palm
+const awning = group(0, 2.3, 1.08, T); awning.rotation.x = -0.32;
+for (let i = 0; i < 9; i++) mesh(new THREE.BoxGeometry(0.33, 0.035, 1.1), i % 2 ? 0xf3efe6 : 0x151413, -1.32 + i * 0.33, 0, 0.55, awning);
+mesh(new THREE.BoxGeometry(2.98, 0.14, 0.035), 0x151413, 0, -0.07, 1.1, awning);
+for (const x of [-1.38, 1.38]) { const s = mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.0, 5), 0x3a3633, x, -0.42, 0.75, awning); s.rotation.x = 0.55; }
+mesh(new THREE.BoxGeometry(2.95, 0.08, 0.5), 0x8a6a4c, 0, 1.26, 1.3, T);
+const drinkCols = [0xe0482c, 0xe9c25a, 0xf3efe6, 0xc23a5a];
+drinkCols.forEach((c, i) => {
+  const g = group(-0.75 + i * 0.5, 1.3, 1.36, T);
+  mesh(new THREE.CylinderGeometry(0.085, 0.06, 0.2, 8), mat(c, { roughness: 0.3, emissive: c, emissiveIntensity: 0.15 }), 0, 0.1, 0, g);
+  const st = mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 4), 0x151413, 0.03, 0.27, 0, g); st.rotation.z = -0.25;
+});
+const barLight = new THREE.PointLight(0xffc89a, 3, 4, 1.5); barLight.position.set(0, 1.9, 1.5); T.add(barLight);
+// bulbs along awning edge
 const bulbs = [];
-const start = new THREE.Vector3(-1.5, 3.2, 1.5).add(trailer.position), end = palmTop.clone().add(new THREE.Vector3(-0.2, -0.6, 0));
-const start2 = new THREE.Vector3(-1.5, 3.2, 1.5).add(trailer.position), end2 = new THREE.Vector3(-4.2, 4.3, -2.2);
-const wireMat = new THREE.LineBasicMaterial({ color: 0x222222 });
-for (const [a, b] of [[new THREE.Vector3(1.9, 3.2, 1.5).add(trailer.position), end], [start2, end2]]) {
-  const pts = [];
-  for (let i = 0; i <= 24; i++) { const t = i / 24, p = a.clone().lerp(b, t); p.y -= Math.sin(t * Math.PI) * 0.7; pts.push(p); }
-  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), wireMat));
-  for (let i = 2; i < 24; i += 2) {
-    const m = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffc060, emissiveIntensity: 2 });
-    const bl = mesh(new THREE.SphereGeometry(0.07, 6, 4), m, pts[i].x, pts[i].y - 0.08, pts[i].z); bl.castShadow = false;
-    bulbs.push({ m, p: R(0, 6) });
-  }
+for (let i = 0; i < 9; i++) {
+  const m = new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffd9a0, emissiveIntensity: 1.6 });
+  const x = -1.3 + i * 0.325, sag = Math.sin(i / 8 * Math.PI) * 0.08;
+  const b = mesh(new THREE.SphereGeometry(0.045, 8, 6), m, x, -0.2 - sag, 1.12, awning); b.castShadow = false; bulbs.push(m);
 }
+// wheels, drawbar
+for (const z of [-1.1, 1.1]) {
+  const w = mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.22, 16), 0x1c1b1a, 0, 0.38, z, T); w.rotation.x = Math.PI / 2;
+  const hub = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.24, 12), 0xd9d4c8, 0, 0.38, z, T); hub.rotation.x = Math.PI / 2;
+  const fender = mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.26, 12, 1, true, -Math.PI / 2, Math.PI), mat(0xf3efe6, { side: THREE.DoubleSide }), 0, 0.42, z * 1.01, T);
+  fender.rotation.x = Math.PI / 2; fender.rotation.y = Math.PI / 2;
+}
+const bar = mesh(new THREE.BoxGeometry(1.4, 0.08, 0.08), 0x2a2826, -2.55, 0.5, 0, T);
+mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.5, 6), 0x2a2826, -2.95, 0.25, 0, T);
+mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.04, 8), 0x2a2826, -2.95, 0.02, 0, T);
+// sign
+const sc = document.createElement('canvas'); sc.width = 1024; sc.height = 256;
+const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 4;
+function drawSign() {
+  const g = sc.getContext('2d'); g.fillStyle = '#151413'; g.fillRect(0, 0, 1024, 256);
+  g.fillStyle = '#f3efe6'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '800 150px Archivo, "Arial Narrow", sans-serif';
+  try { g.fontStretch = 'ultra-condensed'; } catch {}
+  g.fillText("TOM'S IBIZA", 512, 136); st.needsUpdate = true;
+}
+drawSign(); document.fonts?.ready.then(drawSign);
+const sign = group(0, 3.2, 0, T);
+mesh(new THREE.BoxGeometry(2.2, 0.55, 0.06), 0x151413, 0, 0, 0, sign);
+mesh(new THREE.PlaneGeometry(2.16, 0.52), new THREE.MeshStandardMaterial({ map: st, roughness: 0.6 }), 0, 0, 0.032, sign).castShadow = false;
+for (const x of [-0.75, 0.75]) mesh(new THREE.BoxGeometry(0.05, 0.4, 0.05), 0x2a2826, x, -0.45, 0, sign);
+// stools
+for (const x of [-0.7, 0.7]) {
+  const s = group(x, 0, 1.75, T);
+  mesh(new THREE.CylinderGeometry(0.035, 0.06, 0.82, 6), 0x151413, 0, 0.41, 0, s);
+  mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 14), 0xd7261e, 0, 0.84, 0, s);
+  mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.02, 12), 0x151413, 0, 0.02, 0, s);
+}
+T.position.x = 0.3;
 
-// small sailboat on the horizon
-const boat = group(-22, 0, -40);
-mesh(new THREE.BoxGeometry(2.2, 0.4, 0.7), 0xf6f0e4, 0, 0.2, 0, boat);
-const sail = new THREE.Shape(); sail.moveTo(0, 0); sail.lineTo(0, 2.6); sail.lineTo(1.4, 0); sail.lineTo(0, 0);
-mesh(new THREE.ShapeGeometry(sail), new THREE.MeshStandardMaterial({ color: 0xfff3dc, side: THREE.DoubleSide, flatShading: true }), -0.3, 0.45, 0, boat);
-
-// camera framing
-const look = new THREE.Vector3(0, 1.7, -0.4);
-const camBase = new THREE.Vector3();
+// framing
+const look = new THREE.Vector3(0, 1.35, 0);
+let dist = 12;
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  const narrow = camera.aspect < 1;
-  camera.fov = narrow ? 52 : 38;
-  camBase.set(narrow ? 0.6 : 1.8, narrow ? 3.2 : 2.9, narrow ? 12.5 : 11.5);
+  camera.fov = camera.aspect < 0.8 ? 40 : 28;
+  dist = camera.aspect < 0.8 ? 11.5 : 15;
+  look.y = camera.aspect < 0.8 ? 1.5 : 1.75;
   camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(canvas); resize();
 
-const pointer = { x: 0, y: 0 };
-addEventListener('pointermove', e => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = e.clientY / innerHeight - 0.5; }, { passive: true });
-
+let yaw = 0, spin = 0;
+const pointer = { x: 0 };
+addEventListener('pointermove', e => { pointer.x = e.clientX / innerWidth - 0.5; }, { passive: true });
 let visible = true;
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
-
+new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(canvas);
 const clock = new THREE.Clock();
-const sp = seaGeo.attributes.position;
 function frame() {
   requestAnimationFrame(frame);
   if (!visible) return;
-  const t = reduce ? 0 : clock.getElapsedTime();
-  for (let i = 0; i < sp.count; i++) {
-    const x = seaBase[i * 3], z = seaBase[i * 3 + 2];
-    sp.setY(i, Math.sin(x * 0.35 + t * 0.9) * 0.12 + Math.cos(z * 0.3 + t * 0.7) * 0.1);
-  }
-  sp.needsUpdate = true; seaGeo.computeVertexNormals();
-  for (const p of palms) { p.userData.crown.rotation.z = Math.sin(t * 0.8 + p.userData.ph) * 0.05; p.userData.crown.rotation.x = Math.cos(t * 0.6 + p.userData.ph) * 0.03; }
-  for (const b of bulbs) b.m.emissiveIntensity = 1.7 + Math.sin(t * 3 + b.p) * 0.35;
-  boat.position.x = -22 + Math.sin(t * 0.05) * 6; boat.rotation.z = Math.sin(t * 0.8) * 0.05; boat.position.y = Math.sin(t * 0.9) * 0.1;
-  const sway = reduce ? 0 : Math.sin(t * 0.15) * 0.6;
-  camera.position.set(camBase.x + pointer.x * 1.6 + sway, camBase.y - pointer.y * 0.6, camBase.z);
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if (!reduce) spin += dt * 0.12;
+  const want = -0.55 + Math.sin(spin) * 0.45 + pointer.x * 0.5;
+  yaw += (want - yaw) * Math.min(1, dt * 2.5);
+  T.rotation.y = yaw;
+  bulbs.forEach((m, i) => m.emissiveIntensity = 1.4 + (reduce ? 0 : Math.sin(t * 2.2 + i * 1.7) * 0.25));
+  camera.position.set(0, 2.6, dist);
   camera.lookAt(look);
   renderer.render(scene, camera);
 }
