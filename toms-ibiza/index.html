@@ -4,136 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tom's Ibiza</title>
-<meta name="description" content="Tom's Ibiza: die mobile Cocktailbar von Tom und Jürgen aus Walldorf. Termine und Anfragen.">
+<meta name="description" content="Tom's Ibiza: die mobile Cocktailbar von Tom und Jürgen aus Walldorf. Drinks, Termine und Anfragen.">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: Sommerabend, entspannt, aber mit Haltung
-IDEA: ein Abend in drei Minuten, vom Sonnenuntergang bis zur blauen Stunde, die Bar öffnet
-PICTURE: 3D-Trailer fährt an den Strand, Klappe auf, Licht an; das Logo mit der Palme darüber
-COLOUR and TYPE: Logoblau als Signatur, Koralle und Apricot vom Sonnenuntergang, Sand, Nachtblau; Archivo schmal + normal
-LAYOUT: gepinnte Scroll-Bühne, Laufband, Termine und Wir auf Sand, Anfrage auf Blau
+VOICE: freundlich, sommerlich, aufgeräumt
+IDEA: weiß gekalkte Torbögen auf Ibiza, durch die man auf den Abend schaut
+PICTURE: Sonnenuntergang mit Logo, Fotos in Bogenform, eine tiefstehende Sonne
+COLOUR and TYPE: Logoblau, Koralle, Apricot, Sand, Nachtblau; Archivo schmal für Titel, normal für Text
+LAYOUT: Hero mit Logo und Bogenfoto, Drinks als Bogenreihe, Termine, Wir, Anfrage auf Blau
 */
-:root{--blue:#1238c4;--night:#0a1450;--coral:#ff5f3a;--apricot:#ffb36b;--sand:#f6ecdc;--ink:#0d1a4f;--mute:#5b6386}
+:root{--blue:#1238c4;--night:#0a1450;--coral:#ff5f3a;--apricot:#ffb36b;--sand:#f6ecdc;--ink:#0d1a4f;--mute:#5b6386;--line:rgba(13,26,79,.18)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.x{padding-inline:max(4vw,16px)}
-.cond{font-stretch:62%;font-weight:800;line-height:.86;letter-spacing:-.005em}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.x{padding-inline:max(5vw,18px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.cond{font-stretch:62%;font-weight:800;line-height:.9;letter-spacing:-.005em}
+h2{margin:0;font-size:clamp(48px,6.5vw,88px);color:var(--blue);text-wrap:balance}
 svg.logo{display:block;fill:currentColor}
 #crown{transform-box:view-box;transform-origin:96px 61px;animation:sway 6s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg)}}
+@keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.6deg)}}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;background:#e7d8bf}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* nav */
-nav{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;color:#fff;transition:background .35s}
-nav.solid{background:var(--night)}
-nav .home{opacity:0;transition:opacity .4s;width:84px}
-nav.show .home{opacity:1}
-nav .links{display:flex;gap:2px 20px;flex-wrap:wrap;font-size:15px;font-weight:600}
+nav{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+nav.solid{background:rgba(246,236,220,.94);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav.solid .home{color:var(--blue)}
+nav .home{width:78px;opacity:0;transition:opacity .3s}
+nav.solid .home{opacity:1}
+nav .links{display:flex;gap:2px 22px;flex-wrap:wrap;font-size:15px;font-weight:600}
 nav .links a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-nav .links a:hover{color:var(--apricot)}
+nav .links a:hover{text-decoration:underline;text-underline-offset:5px}
 
-/* stage */
-.stage{position:relative;height:340vh;background:var(--night)}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
-#sky{position:absolute;inset:0}
-.pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.big{position:absolute;left:50%;top:42%;width:min(560px,78vw);transform:translate(-50%,-50%);text-align:center;will-change:transform,opacity;filter:drop-shadow(0 6px 30px rgba(10,20,80,.25))}
-.big p{margin:18px 0 0;font-weight:600;font-size:clamp(15px,1.6vw,18px)}
-.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.hint i{display:block;width:1px;height:40px;background:linear-gradient(#fff,transparent);animation:drop 1.8s ease-in-out infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.cap{position:absolute;left:max(4vw,16px);bottom:clamp(28px,8vh,80px);margin:0;font-size:clamp(64px,10vw,150px);opacity:0;will-change:opacity,transform}
-.end{position:absolute;right:max(4vw,16px);bottom:clamp(20px,4vh,40px);max-width:24em;opacity:0;text-align:right}
-.end p{text-shadow:0 2px 20px rgba(5,10,50,.4)}
-.end p{margin:0 0 14px}
-.end a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--apricot);padding-bottom:2px}
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#1238c4 0%,#4a4fc0 30%,#e8687a 66%,#ff9a62 86%,#ffb36b 100%);overflow:hidden;padding-top:110px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end}
+.hero .copy{padding-bottom:clamp(48px,8vw,104px)}
+.hero h1{margin:0;width:min(520px,100%);filter:drop-shadow(0 8px 30px rgba(10,20,80,.25))}
+.hero p{font-size:clamp(18px,1.8vw,21px);max-width:26em;margin:28px 0 30px}
+.cta{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(10,20,80,.25)}
+.lnk{font-weight:700;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.7);padding-bottom:2px}
+.stage{position:relative;justify-self:end;width:min(440px,100%)}
+.sun{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe2a0,#ffb36b 70%);right:-14%;top:4%;opacity:.95}
+.stage .arch{position:relative;aspect-ratio:3/4;border:10px solid #f6ecdc;border-bottom:0}
+.stage figcaption{position:absolute;left:-18px;bottom:36px;background:var(--sand);color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
 
-/* photo sequence */
-.shot{position:absolute;right:max(4vw,16px);top:13vh;width:min(60vw,920px);height:70vh;overflow:hidden;clip-path:inset(100% 0 0 0);will-change:clip-path;box-shadow:0 30px 80px rgba(5,10,50,.35)}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%;will-change:transform}
-.shot:nth-of-type(2){right:auto;left:max(4vw,16px);width:min(48vw,720px);top:9vh;height:62vh}
-.shot:nth-of-type(3){width:min(66vw,1000px);top:16vh;height:66vh}
-.cap{z-index:2;text-shadow:0 4px 30px rgba(5,10,50,.35)}
-.end{z-index:2}
+/* intro */
+.intro{padding-block:clamp(72px,10vw,140px) clamp(40px,6vw,80px)}
+.intro .big{font-size:clamp(30px,4vw,54px);line-height:1.15;font-weight:500;max-width:20em;margin:0;text-wrap:balance}
+.intro .big em{font-style:normal;color:var(--coral)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:40px 0 0;padding:24px 0 0;border-top:1px solid var(--line);list-style:none;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:19px}
 
-/* gallery */
-.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.gal-head h2{margin:0;font-size:clamp(60px,8.5vw,120px);color:var(--blue)}
-.arrows{display:flex;gap:8px}
-.arrows button{width:52px;height:52px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 20px Archivo,sans-serif;cursor:pointer;transition:background .2s,color .2s}
-.arrows button:hover{background:var(--ink);color:var(--sand)}
-.arrows button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px)}
-.gal figure{flex:none;width:clamp(240px,28vw,380px);margin:0;scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#e8dcc6}
-.gal figcaption{margin-top:10px;font-size:15px;color:var(--mute)}
-.ph{font-size:13px;color:var(--mute);margin:14px 0 0}
-.about .pic{margin-top:28px;width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+/* drinks */
+.drinks{padding-block:clamp(40px,6vw,80px)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:40px}
+.row figure{margin:0}
+.row .arch{aspect-ratio:3/4.4}
+.row figcaption{margin-top:14px;font-weight:600}
+.row figcaption small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.row figure:nth-child(even){margin-top:48px}
+.ph{font-size:13px;color:var(--mute);margin:28px 0 0}
 
-/* marquee */
-.band{background:var(--coral);color:var(--night);overflow:hidden;padding-block:16px}
-.track{display:flex;width:max-content;animation:run 38s linear infinite}
-.track span{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(34px,4.5vw,56px);white-space:nowrap}
-.track svg{width:.9em;height:.6em;fill:currentColor}
-@keyframes run{to{transform:translateX(-50%)}}
+/* termine */
+.termine{padding-block:clamp(64px,8vw,112px)}
+.thead{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:32px}
+.thead p{margin:0;color:var(--mute);max-width:26em}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:6px 32px;align-items:center;padding:22px 28px;background:#fff8ec;border-radius:20px;margin-bottom:10px}
+.dates .when{font-size:clamp(30px,3.6vw,46px);color:var(--coral);white-space:nowrap}
+.dates .what{font-size:20px;font-weight:600}
+.dates .what small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.dates .ig{font-size:15px;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap}
 
-/* sections */
-section{padding-block:clamp(64px,9vw,128px)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 32px;align-items:end;margin-bottom:36px}
-.head h2,.about h2{margin:0;font-size:clamp(60px,8.5vw,120px);color:var(--blue)}
-.head p{margin:0;color:var(--mute);max-width:34em;justify-self:end}
-.dates{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.dates li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(13,26,79,.25)}
-.dates .when{font-size:clamp(36px,4.6vw,60px);color:var(--coral);white-space:nowrap}
-.dates .what{font-size:clamp(20px,2.2vw,26px);font-weight:600}
-.dates .what small{display:block;font-size:16px;font-weight:400;color:var(--mute)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 32px;border-top:2px solid var(--ink);padding-top:28px}
-.lead{font-size:clamp(22px,2.6vw,32px);line-height:1.3;margin:0 0 40px;max-width:24em;text-wrap:pretty}
-.lead em{font-style:normal;color:var(--coral)}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}
-.duo div{border-top:1px solid rgba(13,26,79,.35);padding-top:14px}
-.duo b{display:block;font-size:46px;font-stretch:62%;font-weight:800;line-height:1;color:var(--blue)}
-.duo p{margin:8px 0 0;color:var(--mute)}
+/* wir */
+.wir{padding-block:clamp(40px,6vw,80px) clamp(72px,10vw,140px)}
+.wir .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.wir .arch{aspect-ratio:4/5}
+.wir p.lead{font-size:clamp(20px,2.2vw,26px);line-height:1.45;margin:24px 0 32px;max-width:26em}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.duo div{border-top:2px solid var(--ink);padding-top:12px}
+.duo b{display:block;font-size:40px;font-stretch:62%;font-weight:800;line-height:1;color:var(--blue)}
+.duo p{margin:6px 0 0;color:var(--mute)}
 
-.ask{background:var(--blue);color:#fff;position:relative;overflow:hidden}
-.ask .head h2{color:#fff}
-.ask .head h2 em{font-style:normal;color:var(--apricot)}
-.ask .head p{color:#cdd6ff}
-.ask .palm{position:absolute;right:-60px;bottom:-40px;width:min(520px,60vw);color:rgba(255,255,255,.07);pointer-events:none}
-.links2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid #fff}
-.links2 a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px 0;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
-.links2 a:first-child{padding-right:32px;border-right:1px solid rgba(255,255,255,.35)}
-.links2 a:last-child{padding-left:32px}
-.links2 strong{font-size:clamp(42px,5vw,72px);font-stretch:62%;font-weight:800;line-height:.9;transition:color .2s}
-.links2 a:hover strong{color:var(--apricot)}
-.links2 span{color:#cdd6ff}
-.occ{position:relative;margin:28px 0 0;color:#cdd6ff;max-width:40em}
+/* ask */
+.ask{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-block:clamp(72px,10vw,140px)}
+.ask h2{color:#fff}
+.ask .palm{position:absolute;right:-40px;bottom:-30px;width:min(460px,55vw);color:rgba(255,255,255,.08);pointer-events:none}
+.ask p{color:#d5ddff;max-width:30em;font-size:19px;margin:20px 0 36px}
+.ask .cta .btn{background:var(--apricot);color:var(--night)}
+.ask .lnk{border-color:rgba(255,255,255,.6)}
+.ask small{display:block;margin-top:28px;color:#aebcff;font-size:15px}
 
-footer{background:var(--night);color:#aab3dd;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:28px;font-size:14px}
-footer svg{width:90px;color:#fff}
+footer{background:var(--night);color:#aab3dd;padding-block:32px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+footer svg{width:84px;color:#fff}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 
-@media(max-width:760px){
-  .end{bottom:clamp(36px,8vh,80px)}.end p{display:none}
-  .shot,.shot:nth-of-type(2),.shot:nth-of-type(3){left:max(4vw,16px);right:max(4vw,16px);width:auto;top:96px;height:52svh}
-  .head,.about{grid-template-columns:minmax(0,1fr)}.head p{justify-self:start}
-  .links2{grid-template-columns:minmax(0,1fr)}.links2 a:first-child{padding-right:0;border-right:0}.links2 a:last-child{padding-left:0}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row figure:nth-child(even){margin-top:32px}
+  .wir .wrap{grid-template-columns:minmax(0,1fr)}
+  .wir .arch{max-width:420px}
 }
-@media(max-width:600px){
+@media(max-width:700px){
   nav .links a:not(.ig){display:none}
-  .dates li,.duo{grid-template-columns:minmax(0,1fr)}
-  .duo div+div{margin-top:24px}
-  .big{top:36%}
+  .hero{padding-top:92px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hero .copy{padding-bottom:12px}
+  .hero h1{width:min(340px,86%)}
+  .stage{justify-self:center;width:min(320px,82%)}
+  .dates li{grid-template-columns:minmax(0,1fr);padding:18px 20px}
+  .duo{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){
-  #crown,.track,.hint i{animation:none}
-  .stage{height:100svh}.big,.hint{display:none}
-}
+@media(prefers-reduced-motion:reduce){#crown{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -145,68 +142,78 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   </defs>
   <symbol id="logo" viewBox="0 0 306 180"><g id="crown"><use href="#crownP"/></g><use href="#trunkP"/><use href="#wordP"/></symbol>
   <symbol id="palm" viewBox="0 0 172 180"><use href="#crownP"/><use href="#trunkP"/></symbol>
-  <symbol id="leaf" viewBox="0 0 172 64"><use href="#crownP"/></symbol>
 </svg>
 
 <nav class="x" id="nav">
   <a class="home" href="#top" aria-label="Tom's Ibiza, nach oben"><svg class="logo" viewBox="0 0 306 180"><use href="#logo"/></svg></a>
   <div class="links">
-    <a href="#termine">Termine</a>
     <a href="#drinks">Drinks</a>
+    <a href="#termine">Termine</a>
     <a href="#wir">Über uns</a>
     <a href="#anfragen">Anfragen</a>
     <a class="ig" href="https://www.instagram.com/toms.ibiza/" rel="noopener">Instagram ↗</a>
   </div>
 </nav>
 
-<header class="stage" id="top">
-  <div class="pin">
-    <div id="sky"></div>
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="big" id="big">
-      <h1 style="margin:0"><svg class="logo" viewBox="0 0 306 180" role="img" aria-label="Tom's Ibiza"><use href="#logo"/></svg></h1>
-      <p>Mobile Cocktailbar · Walldorf und Umgebung</p>
+<header class="hero x" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1><svg class="logo" viewBox="0 0 306 180" role="img" aria-label="Tom's Ibiza"><use href="#logo"/></svg></h1>
+      <p>Die mobile Cocktailbar von Tom und Jürgen. Wir bringen den Trailer zu After Works, Festen und Feiern in Walldorf und Umgebung.</p>
+      <div class="cta">
+        <a class="btn" href="#anfragen">Trailer anfragen</a>
+        <a class="lnk" href="#termine">Nächste Termine</a>
+      </div>
     </div>
-    <div class="hint" id="hint">Scrollen<i></i></div>
-    <figure class="shot" style="margin:0"><img src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?w=1600&q=75&auto=format&fit=crop" alt="Platzhalter: blauer Vintage-Foodtruck" loading="eager"></figure>
-    <figure class="shot" style="margin:0"><img src="https://images.unsplash.com/photo-1470338745628-171cf53de3a8?w=1600&q=75&auto=format&fit=crop" alt="Platzhalter: Drink wird an der Theke garniert" loading="eager"></figure>
-    <figure class="shot" style="margin:0"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1600&q=75&auto=format&fit=crop" alt="Platzhalter: Gäste stoßen unter Lichterketten an" loading="eager"></figure>
-    <p class="cap cond">Der Wagen kommt.</p>
-    <p class="cap cond">Theke auf.</p>
-    <p class="cap cond">Prost.</p>
-    <div class="end" id="end">
-      <p>Tom und Jürgen bringen die Bar zu After Works, Festen und Feiern.</p>
-      <a href="#termine">Nächste Termine ↓</a>
-    </div>
+    <figure class="stage" style="margin:0">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="arch"><img src="img/1565123409695-7b5ef63a2efb-1400.jpg" alt="Platzhalter: blauer Vintage-Foodtruck"></div>
+      <figcaption>Hier kommt euer Trailer hin</figcaption>
+    </figure>
   </div>
 </header>
 
-<div class="band" aria-hidden="true">
-  <div class="track" id="track"></div>
-</div>
-
 <main>
-<section class="x" id="drinks">
-  <div class="gal-head">
-    <h2 class="cond">An der Theke</h2>
-    <div class="arrows"><button type="button" id="prev" aria-label="Vorherige Bilder">←</button><button type="button" id="next" aria-label="Nächste Bilder">→</button></div>
+<section class="intro x">
+  <div class="wrap">
+    <p class="big rv">Viele in Walldorf kennen Tom noch aus der Cocktailbar Ibiza. Die Bar ist Geschichte, die Drinks nicht. <em>Jetzt kommen sie zu euch.</em></p>
+    <ul class="facts rv">
+      <li><b>Mobil</b>Cocktailbar im eigenen Trailer</li>
+      <li><b>Walldorf</b>und Umgebung</li>
+      <li><b>Für euch</b>After Works, Feste und Feiern</li>
+    </ul>
   </div>
-  <div class="gal" id="gal" tabindex="0" aria-label="Bilder von Drinks"><figure><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=900&q=75&auto=format&fit=crop" alt="Drei Drinks an der Theke" loading="lazy"><figcaption>Drei Drinks an der Theke</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=900&q=75&auto=format&fit=crop" alt="Orange mit Zitrone" loading="lazy"><figcaption>Orange mit Zitrone</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1546171753-97d7676e4602?w=900&q=75&auto=format&fit=crop" alt="Mojito unter Lichterkette" loading="lazy"><figcaption>Mojito unter Lichterkette</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?w=900&q=75&auto=format&fit=crop" alt="Gelber Drink mit Palmblatt" loading="lazy"><figcaption>Gelber Drink mit Palmblatt</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1560512823-829485b8bf24?w=900&q=75&auto=format&fit=crop" alt="Spritz wird eingeschenkt" loading="lazy"><figcaption>Spritz wird eingeschenkt</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=900&q=75&auto=format&fit=crop" alt="Longdrink mit Limette" loading="lazy"><figcaption>Longdrink mit Limette</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?w=900&q=75&auto=format&fit=crop" alt="Zwei rote Drinks" loading="lazy"><figcaption>Zwei rote Drinks</figcaption></figure></div>
-  <p class="ph">Platzhalterbilder von Unsplash. Hier kommen eure eigenen Fotos von Drinks und Events rein.</p>
-</section>
-<section class="x" id="termine" style="padding-top:0">
-  <div class="head">
-    <h2 class="cond">Termine</h2>
-    <p>Wo der Trailer als Nächstes steht. Kurzfristige Änderungen stehen auf <a href="https://www.instagram.com/toms.ibiza/" rel="noopener">Instagram</a>.</p>
-  </div>
-  <ul class="dates" id="dates"></ul>
 </section>
 
-<section class="x" id="wir" style="padding-top:0">
-  <div class="about">
-    <div><h2 class="cond">Wir</h2><img class="pic" src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1000&q=75&auto=format&fit=crop" alt="Platzhalter: Anstoßen mit Weingläsern" loading="lazy"></div>
-    <div>
-      <p class="lead">Viele in Walldorf kennen Tom noch aus der Cocktailbar Ibiza in der Schwetzinger Straße. Die Bar gibt es so nicht mehr. Die Cocktails schon, <em>jetzt auf Rädern.</em></p>
+<section class="drinks x" id="drinks">
+  <div class="wrap">
+    <h2 class="cond rv">An der Theke</h2>
+    <div class="row">
+      <figure class="rv"><div class="arch"><img src="img/1551024709-8f23befc6f87-700.jpg" alt="Drei Drinks an der Theke" loading="lazy"></div><figcaption>Klassiker<small>Platzhalter</small></figcaption></figure>
+      <figure class="rv"><div class="arch"><img src="img/1534353473418-4cfa6c56fd38-700.jpg" alt="Gelber Drink mit Palmblatt" loading="lazy"></div><figcaption>Sommerdrinks<small>Platzhalter</small></figcaption></figure>
+      <figure class="rv"><div class="arch"><img src="img/1546171753-97d7676e4602-700.jpg" alt="Mojito unter Lichterkette" loading="lazy"></div><figcaption>Frisch gemixt<small>Platzhalter</small></figcaption></figure>
+      <figure class="rv"><div class="arch"><img src="img/1600271886742-f049cd451bba-700.jpg" alt="Orangefarbener Longdrink mit Zitrone" loading="lazy"></div><figcaption>Alkoholfrei<small>Platzhalter</small></figcaption></figure>
+    </div>
+    <p class="ph">Platzhalterbilder von Unsplash. Hier kommen eure eigenen Fotos und die Karte rein.</p>
+  </div>
+</section>
+
+<section class="termine x" id="termine">
+  <div class="wrap">
+    <div class="thead">
+      <h2 class="cond rv">Termine</h2>
+      <p>Wo der Trailer als Nächstes steht. Kurzfristige Änderungen stehen auf Instagram.</p>
+    </div>
+    <ul class="dates" id="dates"></ul>
+  </div>
+</section>
+
+<section class="wir x" id="wir">
+  <div class="wrap">
+    <div class="arch rv"><img src="img/1527529482837-4698179dc6ce-1400.jpg" alt="Platzhalter: Anstoßen mit Weingläsern" loading="lazy"></div>
+    <div class="rv">
+      <h2 class="cond">Tom und Jürgen</h2>
+      <p class="lead">Tom hat jahrelang in der Schwetzinger Straße Cocktails gemixt. Heute steht er mit Jürgen hinter der Theke ihres eigenen Trailers und baut sie dort auf, wo gefeiert wird.</p>
       <div class="duo">
         <div><b>Tom</b><p>Steht hinter der Theke und mixt.</p></div>
         <div><b>Jürgen</b><p>Hat den Trailer zusammen mit Tom auf die Straße gebracht.</p></div>
@@ -215,24 +222,26 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   </div>
 </section>
 
-<section class="x ask" id="anfragen">
+<section class="ask x" id="anfragen">
   <svg class="palm" viewBox="0 0 172 180" aria-hidden="true" fill="currentColor"><use href="#palm"/></svg>
-  <div class="head" style="position:relative">
-    <h2 class="cond">Euer Fest,<br>unsere <em>Bar</em></h2>
+  <div class="wrap" style="position:relative">
+    <h2 class="cond rv">Euer Fest, unsere Bar</h2>
     <p>Schreibt uns Datum, Ort und ungefähre Gästezahl. Wir melden uns mit allem Weiteren.</p>
+    <div class="cta">
+      <a class="btn" href="https://www.instagram.com/toms.ibiza/" rel="noopener">Auf Instagram schreiben ↗</a>
+      <a class="lnk" href="https://www.facebook.com/cocktailbaribiza/" rel="noopener">Facebook ↗</a>
+    </div>
+    <small>Zum Beispiel für Firmenfeiern, After Works, Geburtstage, Hochzeiten oder Vereinsfeste.</small>
   </div>
-  <div class="links2">
-    <a href="https://www.instagram.com/toms.ibiza/" rel="noopener"><strong>Instagram</strong><span>@toms.ibiza ↗</span></a>
-    <a href="https://www.facebook.com/cocktailbaribiza/" rel="noopener"><strong>Facebook</strong><span>Cocktailbar Ibiza ↗</span></a>
-  </div>
-  <p class="occ">Zum Beispiel für Firmenfeiern, After Works, Geburtstage, Hochzeiten oder Vereinsfeste.</p>
 </section>
 </main>
 
 <footer class="x">
-  <svg class="logo" viewBox="0 0 306 180" aria-hidden="true"><use href="#logo"/></svg>
-  <span>© <span id="year"></span> Tom's Ibiza, Walldorf</span>
-  <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 306 180" aria-hidden="true"><use href="#logo"/></svg>
+    <span>© <span id="year"></span> Tom's Ibiza, Walldorf</span>
+    <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
+  </div>
 </footer>
 
 <script>
@@ -240,7 +249,6 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 const TERMINE = [
   { date: '', what: 'After Work', where: 'Walldorf', time: '' },
 ];
-const BAND = ['After Work', 'Cocktails', 'Sommerabende', 'Firmenfeiern', 'Walldorf', 'Geburtstage'];
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -249,165 +257,17 @@ const BAND = ['After Work', 'Cocktails', 'Sommerabende', 'Firmenfeiern', 'Walldo
   const day = d => parse(d).toLocaleDateString('de-DE', { weekday: 'long' });
   const list = TERMINE.filter(t => !t.date || parse(t.date) >= today);
   document.getElementById('dates').innerHTML = list.length ? list.map(t =>
-    `<li><span class="when cond">${t.date ? esc(fmt(t.date)) : 'Folgt'}</span><span class="what">${esc(t.what)}<small>${[t.where, t.date && day(t.date), t.time].filter(Boolean).map(esc).join(', ')}</small></span></li>`
+    `<li><span class="when cond">${t.date ? esc(fmt(t.date)) : 'Folgt'}</span><span class="what">${esc(t.what)}<small>${[t.where, t.date && day(t.date), t.time].filter(Boolean).map(esc).join(', ')}</small></span><a class="ig" href="https://www.instagram.com/toms.ibiza/" rel="noopener">Infos ↗</a></li>`
   ).join('') : '<li><span class="what">Gerade nichts eingetragen.<small>Schaut auf Instagram vorbei.</small></span></li>';
-  const leaf = '<svg viewBox="0 0 172 64"><use href="#leaf"/></svg>';
-  const run = BAND.map(w => `<span class="cond">${esc(w)} ${leaf}</span>`).join('');
-  document.getElementById('track').innerHTML = run + run;
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav'), hero = document.getElementById('top');
+  const onScroll = () => nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < 70);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (el.closest('.row') ? [...el.parentNode.children].indexOf(el) * 0.08 : 0) + 's'; io.observe(el); });
 }
-</script>
-
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $ = id => document.getElementById(id);
-const canvas = $('scene'), stage = $('top'), nav = $('nav'), big = $('big'), hint = $('hint'), end = $('end'), sky = $('sky');
-const caps = [...document.querySelectorAll('.cap')], shots = [...document.querySelectorAll('.shot')];
-
-let seed = 5;
-const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const seg = (p, a, b) => clamp((p - a) / (b - a));
-const ease = t => 1 - Math.pow(1 - t, 3);
-const smooth = t => t * t * (3 - 2 * t);
-const lerp = (a, b, t) => a + (b - a) * t;
-
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0, 0);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
-const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xffb36b, 20, 70);
-const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
-
-const mats = {};
-const mat = (c, o = {}) => mats[c + JSON.stringify(o)] ||= new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.75, ...o });
-function mesh(geo, m, x = 0, y = 0, z = 0, parent = scene) {
-  const o = new THREE.Mesh(geo, typeof m === 'number' ? mat(m) : m);
-  o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
-}
-const group = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
-
-// palette for sunset -> blue hour
-const C = c => new THREE.Color(c);
-const A = { top: C(0x2a3fb8), mid: C(0xff7a59), hor: C(0xffc27a), hemiS: C(0xffd2a8), hemiG: C(0x6a4a7a), hemiI: 1.0, key: C(0xffa060), keyI: 2.6, sun: C(0xffd27a) };
-const B = { top: C(0x060f45), mid: C(0x1238c4), hor: C(0x4a74e0), hemiS: C(0x7d95ff), hemiG: C(0x1a1f4a), hemiI: 0.85, key: C(0xa8b8ff), keyI: 1.1, sun: C(0xff8a50) };
-const cur = { top: C(0), mid: C(0), hor: C(0), hemiS: C(0), hemiG: C(0), key: C(0) };
-
-// lights
-const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1); scene.add(hemi);
-const key = new THREE.DirectionalLight(0xffffff, 2);
-key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
-Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 50 });
-key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
-scene.add(key, key.target);
-
-// sand + sea + sun
-const sandGeo = new THREE.PlaneGeometry(70, 26, 40, 14); sandGeo.rotateX(-Math.PI / 2);
-{ const p = sandGeo.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i); p.setY(i, (rnd() - 0.5) * 0.12 + (z < -10 ? (z + 10) * 0.06 : 0)); } sandGeo.computeVertexNormals(); }
-const sand = mesh(sandGeo, 0xe6cfa6, 0, 0, 1); sand.castShadow = false;
-const seaGeo = new THREE.PlaneGeometry(240, 120, 60, 24); seaGeo.rotateX(-Math.PI / 2);
-const seaBase = Float32Array.from(seaGeo.attributes.position.array);
-const seaMat = new THREE.MeshStandardMaterial({ color: 0x2c5fd0, flatShading: true, roughness: 0.3, metalness: 0.15, emissive: 0xff7a59, emissiveIntensity: 0.35 });
-const sea = mesh(seaGeo, seaMat, 0, -0.35, -70); sea.castShadow = false;
-const sunMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: false, toneMapped: false });
-const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(7, 32), sunMat); sunDisc.position.set(-18, 5, -125); scene.add(sunDisc);
-// far coast lights, appear at night
-const coastGeo = new THREE.BufferGeometry(), cp = [];
-for (let i = 0; i < 60; i++) cp.push(-60 + i * 0.9 + rnd() * 0.5, 0.2 + rnd() * 0.25, -110 + rnd() * 3);
-coastGeo.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3));
-const coastMat = new THREE.PointsMaterial({ color: 0xffd28a, size: 0.5, transparent: true, opacity: 0, fog: false });
-scene.add(new THREE.Points(coastGeo, coastMat));
-
-// ---------- framing ----------
-const look = new THREE.Vector3();
-let narrow = false;
-function resize() {
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h; narrow = camera.aspect < 0.8;
-  camera.fov = narrow ? 44 : 30;
-  camera.updateProjectionMatrix();
-}
-new ResizeObserver(resize).observe(canvas); resize();
-
-const pointer = { x: 0 };
-addEventListener('pointermove', e => { pointer.x = e.clientX / innerWidth - 0.5; }, { passive: true });
-
-let p = reduce ? 1 : 0, pTarget = p, active = true;
-function readScroll() {
-  const rect = stage.getBoundingClientRect(), span = stage.offsetHeight - innerHeight;
-  pTarget = reduce ? 1 : clamp(-rect.top / Math.max(1, span));
-  active = rect.bottom > 0;
-  nav.classList.toggle('show', reduce || pTarget > 0.12 || rect.bottom < 80);
-  nav.classList.toggle('solid', rect.bottom < 80);
-}
-addEventListener('scroll', readScroll, { passive: true }); readScroll();
-
-const bump = (v, a, b, f = 0.05) => smooth(seg(v, a, a + f)) * (1 - smooth(seg(v, b - f, b)));
-const clock = new THREE.Clock();
-const sp = seaGeo.attributes.position;
-function frame() {
-  requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
-  if (!active) return;
-  p += (pTarget - p) * Math.min(1, dt * 6);
-
-  // day -> blue hour
-  const n = smooth(seg(p, 0.08, 0.7));
-  for (const k in cur) cur[k].copy(A[k]).lerp(B[k], n);
-  sky.style.background = `linear-gradient(180deg, #${cur.top.getHexString()} 0%, #${cur.mid.getHexString()} 52%, #${cur.hor.getHexString()} 68%)`;
-  scene.fog.color.copy(cur.hor);
-  hemi.color.copy(cur.hemiS); hemi.groundColor.copy(cur.hemiG); hemi.intensity = lerp(A.hemiI, B.hemiI, n);
-  key.color.copy(cur.key); key.intensity = lerp(A.keyI, B.keyI, n);
-  key.position.set(lerp(-9, -4, n), lerp(5, 12, n), lerp(-10, 6, n));
-  sunDisc.position.y = lerp(5, -8, smooth(seg(p, 0.02, 0.6)));
-  sunMat.color.copy(A.sun).lerp(B.sun, n);
-  seaMat.color.setHex(0x3a6ad8).lerp(C(0x163aa8), n); seaMat.emissiveIntensity = lerp(0.35, 0.05, n);
-  sunDisc.position.x = narrow ? -7 : -18;
-  coastMat.opacity = smooth(seg(p, 0.5, 0.8));
-
-  // photos
-  const sw = [[0.14, 0.3], [0.38, 0.52], [0.6, 0.74]];
-  shots.forEach((el, i) => {
-    const r = reduce ? 1 : ease(seg(p, sw[i][0], sw[i][1]));
-    el.style.clipPath = `inset(${(1 - r) * 100}% 0 0 0)`;
-    el.firstElementChild.style.transform = `scale(${lerp(1.18, 1.02, reduce ? 1 : seg(p, sw[i][0], sw[i][1] + 0.25))})`;
-  });
-
-  // camera
-  const yaw = pointer.x * 0.12 + Math.sin(t * 0.2) * 0.02;
-  look.set(0, 4.4 - smooth(seg(p, 0, 0.5)) * 0.8, 0);
-  camera.position.set(Math.sin(yaw) * 15, 3.2, Math.cos(yaw) * 15);
-  camera.lookAt(look);
-
-  for (let i = 0; i < sp.count; i++) sp.setY(i, Math.sin(seaBase[i * 3] * 0.3 + t * 0.8) * 0.12 + Math.cos(seaBase[i * 3 + 2] * 0.25 + t * 0.6) * 0.1);
-  sp.needsUpdate = true; seaGeo.computeVertexNormals();
-
-  // overlay text
-  const lg = smooth(seg(p, 0.02, 0.16));
-  big.style.opacity = 1 - lg; big.style.transform = `translate(-50%, calc(-50% - ${lg * 60}px)) scale(${1 - lg * 0.15})`;
-  big.style.visibility = lg >= 1 ? 'hidden' : 'visible';
-  hint.style.opacity = 1 - smooth(seg(p, 0, 0.04));
-  const win = [[0.16, 0.4], [0.4, 0.62], [0.62, 1.3]];
-  caps.forEach((c, i) => { const o = reduce ? (i === 2 ? 1 : 0) : bump(p, win[i][0], win[i][1]); c.style.opacity = o; c.style.transform = `translateY(${(1 - o) * 24}px)`; });
-  end.style.opacity = smooth(seg(p, 0.85, 0.95));
-  renderer.render(scene, camera);
-}
-frame();
-
-const gal = $('gal');
-const step = d => gal.scrollBy({ left: d * (gal.querySelector('figure').offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
-$('prev').addEventListener('click', () => step(-1));
-$('next').addEventListener('click', () => step(1));
-gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
 </script>
 </body>
 </html>
