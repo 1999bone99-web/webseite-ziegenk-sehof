@@ -69,27 +69,25 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:5px}
 .sunclock i{width:16px;height:16px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 0 4px rgba(255,226,160,.3);flex:none}
 .sunclock b{font-weight:700}
 
-/* sound */
-.sound{position:relative;overflow:hidden;color:#fff;padding-block:clamp(72px,10vw,140px);background:radial-gradient(120% 70% at 70% 115%,#ff7a59 0%,#c2457a 28%,#3a2a8a 55%,var(--night) 80%)}
-.sound .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.sound h2{color:#fff}
-.sound p{color:#d5ddff;font-size:19px;max-width:28em;margin:20px 0 0}
-.sound .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--apricot);margin-bottom:14px}
-.player{position:relative;background:rgba(10,20,80,.45);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:28px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.deck{display:flex;align-items:center;gap:24px}
-.vinyl{position:relative;flex:none;width:clamp(120px,14vw,170px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d24 2px 4px);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 2px #000}
-.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.12) 60deg,transparent 80deg 220deg,rgba(255,255,255,.08) 240deg,transparent 260deg)}
-.vinyl .label{position:absolute;inset:32%;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff}
-.vinyl .label svg{width:70%}
-.player.on .vinyl{animation:spin 3.2s linear infinite}
+/* mini player */
+.navr{display:flex;align-items:center;gap:18px}
+.mini{position:relative;display:flex}
+.disc{position:relative;width:42px;height:42px;flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;background:repeating-radial-gradient(circle,#111 0 1.5px,#22222b 1.5px 3px);box-shadow:0 8px 24px rgba(10,20,80,.35),0 0 0 2px rgba(255,255,255,.7);transition:transform .2s}
+.disc:hover{transform:scale(1.06)}
+.disc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--coral);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.mini.on .disc{animation:spin 3.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.deck b{display:block;font-size:20px}
-.deck small{display:block;color:#aebcff;font-size:15px;margin-top:4px}
-.play{margin-top:22px;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px 0 18px;border:0;border-radius:999px;background:#fff;color:var(--night);font:700 16px Archivo,sans-serif;cursor:pointer;transition:transform .2s}
-.play:hover{transform:translateY(-2px)}
-.play::before{content:"";width:0;height:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
-.player .note{font-size:13px;color:#aebcff;margin:14px 0 0}
-.player iframe{display:block;width:100%;height:352px;border:0;border-radius:14px;margin-top:22px}
+.disc:focus-visible{outline:2px solid var(--apricot);outline-offset:3px}
+.panel{position:absolute;top:calc(100% + 12px);right:0;width:min(320px,calc(100vw - 36px));background:rgba(10,20,80,.88);color:#fff;border-radius:18px;padding:12px;box-shadow:0 20px 50px rgba(10,20,80,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform-origin:top right;transition:opacity .25s,transform .25s,visibility .25s}
+.mini:not(.open) .panel{opacity:0;visibility:hidden;transform:scale(.92) translateY(-6px);pointer-events:none}
+.panel .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px}
+.panel b{font-size:15px}
+.panel small{display:block;font-size:13px;color:#aebcff}
+.panel .mx{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:600 18px Archivo,sans-serif;cursor:pointer;flex:none}
+.panel iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+.load{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:var(--night);font:700 15px Archivo,sans-serif;cursor:pointer}
+.load::before{content:"";border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.panel .note{font-size:12px;color:#aebcff;margin:8px 2px 0;line-height:1.4}
 
 /* intro */
 .intro{padding-block:clamp(72px,10vw,140px) clamp(40px,6vw,80px)}
@@ -147,7 +145,6 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:860px){
-  .sound .wrap{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wir .wrap{grid-template-columns:minmax(0,1fr)}
   .wir .arch{max-width:420px}
@@ -162,7 +159,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   .dates li{grid-template-columns:minmax(0,1fr);padding:18px 20px}
   .duo{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){#crown,.waves svg,.player.on .vinyl{animation:none}.rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){#crown,.waves svg,.mini.on .disc{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -178,13 +175,21 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 <nav class="x" id="nav">
   <a class="home" href="#top" aria-label="Tom's Ibiza, nach oben"><svg class="logo" viewBox="0 0 306 180"><use href="#logo"/></svg></a>
+  <div class="navr">
   <div class="links">
     <a href="#drinks">Drinks</a>
-    <a href="#sound">Sound</a>
     <a href="#termine">Termine</a>
     <a href="#wir">Über uns</a>
     <a href="#anfragen">Anfragen</a>
     <a class="ig" href="https://www.instagram.com/toms.ibiza/" rel="noopener">Instagram ↗</a>
+  </div>
+  <div class="mini" id="mini" aria-label="Musik">
+  <button class="disc" type="button" id="disc" aria-expanded="false" aria-controls="panel" aria-label="Sunset Sessions: Playlist öffnen"></button>
+  <div class="panel" id="panel">
+    <div class="top"><div><b>Sunset Sessions</b><small id="plTitle"></small></div><button class="mx" type="button" id="mclose" aria-label="Player einklappen, Musik läuft weiter">–</button></div>
+    <div id="slot"><button class="load" type="button" id="playBtn">Playlist laden</button><p class="note">Beim Laden wird eine Verbindung zu Spotify hergestellt.</p></div>
+  </div>
+</div>
   </div>
 </nav>
 
@@ -230,24 +235,6 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
       <figure class="rv"><div class="arch"><img src="img/1600271886742-f049cd451bba-700.jpg" alt="Orangefarbener Longdrink mit Zitrone" loading="lazy"></div><figcaption>Alkoholfrei<small>Platzhalter</small></figcaption></figure>
     </div>
     <p class="ph">Platzhalterbilder von Unsplash. Hier kommen eure eigenen Fotos und die Karte rein.</p>
-  </div>
-</section>
-
-<section class="sound x" id="sound">
-  <div class="wrap">
-    <div class="rv">
-      <span class="tag">Sunset Sessions</span>
-      <h2 class="cond">Der Sound dazu</h2>
-      <p>Deep House zum Sonnenuntergang, so wie auf der Insel. Einfach laufen lassen, während ihr euer Fest plant.</p>
-    </div>
-    <div class="player rv" id="player">
-      <div class="deck">
-        <div class="vinyl" aria-hidden="true"><div class="label"><svg class="logo" viewBox="0 0 306 180"><use href="#logo"/></svg></div></div>
-        <div><b id="plTitle"></b><small id="plBy"></small></div>
-      </div>
-      <button class="play" type="button" id="playBtn">Playlist laden</button>
-      <p class="note">Beim Laden wird eine Verbindung zu Spotify hergestellt. Dabei gelten die Datenschutzbestimmungen von Spotify.</p>
-    </div>
   </div>
 </section>
 
@@ -300,7 +287,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <script>
 // ---- Termine hier pflegen. date: 'JJJJ-MM-TT' oder leer, wenn noch offen. Vergangene werden ausgeblendet. ----
 // ---- Playlist: eigene Spotify-Playlist-ID hier eintragen (der Teil nach /playlist/ im Link) ----
-const PLAYLIST = { id: '0ekUBqyN6aMDI90qsn96Gz', title: 'Deep House Ibiza, Sunset Mix 2026', by: 'Playlist von Beat Boutique auf Spotify' };
+const PLAYLIST = { id: '0ekUBqyN6aMDI90qsn96Gz', title: 'Deep House Ibiza, Sunset Mix 2026' };
 const TERMINE = [
   { date: '', what: 'After Work', where: 'Walldorf', time: '' },
 ];
@@ -316,16 +303,20 @@ const TERMINE = [
   ).join('') : '<li><span class="what">Gerade nichts eingetragen.<small>Schaut auf Instagram vorbei.</small></span></li>';
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // playlist (two-click: Spotify loads only after a click)
+  // mini player: Spotify loads only after a click; collapsing only hides it, so music keeps playing
   const $ = id => document.getElementById(id);
-  $('plTitle').textContent = PLAYLIST.title; $('plBy').textContent = PLAYLIST.by;
+  const mini = $('mini'), disc = $('disc');
+  $('plTitle').textContent = PLAYLIST.title;
+  const setOpen = o => { mini.classList.toggle('open', o); disc.setAttribute('aria-expanded', o); disc.setAttribute('aria-label', o ? 'Player einklappen' : 'Sunset Sessions: Playlist öffnen'); };
+  disc.addEventListener('click', () => setOpen(!mini.classList.contains('open')));
+  $('mclose').addEventListener('click', () => { setOpen(false); disc.focus(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mini.classList.contains('open')) setOpen(false); });
   $('playBtn').addEventListener('click', () => {
     const f = document.createElement('iframe');
-    f.src = 'https://open.spotify.com/embed/playlist/' + encodeURIComponent(PLAYLIST.id) + '?utm_source=generator';
+    f.src = 'https://open.spotify.com/embed/playlist/' + encodeURIComponent(PLAYLIST.id) + '?utm_source=generator&theme=0';
     f.title = 'Spotify-Playlist ' + PLAYLIST.title;
     f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    f.loading = 'lazy';
-    $('playBtn').replaceWith(f); $('player').classList.add('on');
+    $('slot').replaceChildren(f); mini.classList.add('on');
   });
 
   // sunset today on Ibiza and in Walldorf
