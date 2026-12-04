@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der kleine Hof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, ruhig, ein Abend auf dem Land
+IDEA: ein Diorama, eine kleine schwebende Hofinsel zum Drehen
+PICTURE: die 3D-Szene selbst, randlos, mit Haus, Ziegen, Käsestand
+COLOUR and TYPE: Himmel wechselt Tag, Abend, Nacht; Fraunces + Nunito
+LAYOUT: Vollbild-Canvas, Titel oben links, Tageszeit-Schalter unten
+*/
+:root{color-scheme:light dark;--ink:#2b2118;--card:rgba(255,248,236,.82);--line:rgba(60,40,20,.14)}
+:root[data-theme=dark]{--card:rgba(255,248,236,.82)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b2340}
+body{font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.title{position:fixed;top:max(18px,env(safe-area-inset-top));left:20px;padding:14px 18px;background:var(--card);border-radius:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(30,20,10,.18);max-width:min(320px,calc(100vw - 40px))}
+.title h1{margin:0;font:700 clamp(24px,4vw,34px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.title p{margin:4px 0 0;font-size:14px;opacity:.75}
+.bar{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--card);border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(30,20,10,.2)}
+.bar button{font:700 15px Nunito,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .25s,color .25s}
+.bar button:hover{background:rgba(60,40,20,.08)}
+.bar button[aria-pressed=true]{background:#2b2118;color:#fff4e2}
+.bar button:focus-visible,.spin:focus-visible{outline:3px solid #e8913a;outline-offset:2px}
+.spin{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:700 18px Nunito,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(30,20,10,.2)}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:#fff4e2;font:500 18px Fraunces,Georgia,serif;transition:opacity .8s;pointer-events:none}
+@media(max-width:600px){.title{left:12px;right:12px;top:12px;max-width:none}.bar{bottom:16px}.bar button{padding:0 14px}.spin{bottom:84px;right:12px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Drehbare 3D-Szene eines kleinen Ziegenhofs"></canvas>
+<div id="load">Der Hof wird aufgebaut …</div>
+<div class="title">
+  <h1>Der kleine Hof</h1>
+  <p>Ziegen, Käse und ein warmes Fenster. Ziehen zum Drehen, scrollen zum Zoomen.</p>
+</div>
+<div class="bar" role="group" aria-label="Tageszeit">
+  <button data-t="0" aria-pressed="false">Tag</button>
+  <button data-t="1" aria-pressed="true">Abend</button>
+  <button data-t="2" aria-pressed="false">Nacht</button>
+</div>
+<button class="spin" id="spin" aria-label="Automatisches Drehen an/aus" aria-pressed="true">⟳</button>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- seeded random ----------
+let seed = 7;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const R = (a, b) => a + rnd() * (b - a);
+
+// ---------- renderer / scene ----------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xf2a77a, 30, 70);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+camera.position.set(17, 12, 19);
+
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.6, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 11;
+controls.maxDistance = 42;
+controls.maxPolarAngle = 1.38;
+controls.enablePan = false;
+controls.autoRotate = !reduce;
+controls.autoRotateSpeed = 0.45;
+
+// ---------- helpers ----------
+const mats = {};
+const mat = (c, o = {}) => {
+  const k = c + JSON.stringify(o);
+  return mats[k] ||= new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.92, ...o });
+};
+function mesh(geo, color, x = 0, y = 0, z = 0, parent = scene, o) {
+  const m = new THREE.Mesh(geo, typeof color === 'object' ? color : mat(color, o));
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+// move vertices by a hash of their position, so seam duplicates stay joined
+function jitter(geo, amt, keepY = false) {
+  const p = geo.attributes.position, h = {};
+  for (let i = 0; i < p.count; i++) {
+    const k = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join();
+    h[k] ||= [R(-amt, amt), keepY ? 0 : R(-amt, amt), R(-amt, amt)];
+    p.setXYZ(i, p.getX(i) + h[k][0], p.getY(i) + h[k][1], p.getZ(i) + h[k][2]);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+const group = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+
+// ---------- sky ----------
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { top: { value: new THREE.Color() }, bottom: { value: new THREE.Color() } },
+  vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = smoothstep(-0.25,0.7,vP.y); gl_FragColor = vec4(mix(bottom,top,h),1.); }'
+});
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(100, 24, 16), skyMat));
+
+function dotTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+const dot = dotTexture();
+
+const starGeo = new THREE.BufferGeometry(), sp = [];
+for (let i = 0; i < 500; i++) {
+  const th = R(0, Math.PI * 2), ph = R(0.08, 1.3), r = 90;
+  sp.push(Math.cos(th) * Math.cos(ph) * r, Math.sin(ph) * r, Math.sin(th) * Math.cos(ph) * r);
+}
+starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+const starMat = new THREE.PointsMaterial({ size: 1.1, map: dot, transparent: true, depthWrite: false, fog: false, opacity: 0 });
+scene.add(new THREE.Points(starGeo, starMat));
+
+// ---------- lights ----------
+const hemi = new THREE.HemisphereLight(0xffffff, 0x556644, 1);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 });
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+
+// ---------- island ----------
+const grassGeo = jitter(new THREE.CylinderGeometry(9, 8.6, 0.7, 14, 1), 0.25, true);
+mesh(grassGeo, 0x8db85a, 0, -0.35, 0).castShadow = false;
+const dirt = mesh(jitter(new THREE.CylinderGeometry(8.6, 2.2, 4.5, 14, 3), 0.45), 0x8a5f3c, 0, -2.95, 0);
+dirt.castShadow = false;
+mesh(jitter(new THREE.CylinderGeometry(2.2, 0.3, 2.4, 8, 2), 0.3), 0x6e4a2f, 0, -6.4, 0);
+// little floating rocks under the island
+const floaters = [];
+for (let i = 0; i < 6; i++) {
+  const a = i / 6 * Math.PI * 2 + 0.4, r = R(6.5, 9);
+  const f = mesh(jitter(new THREE.DodecahedronGeometry(R(0.35, 0.8), 0), 0.12), i % 2 ? 0x8a5f3c : 0x7e8a6a, Math.cos(a) * r, R(-4.5, -2.5), Math.sin(a) * r);
+  f.userData = { y: f.position.y, p: R(0, 6) }; floaters.push(f);
+}
+// grass tufts
+for (let i = 0; i < 70; i++) {
+  const a = R(0, Math.PI * 2), r = Math.sqrt(rnd()) * 8.2;
+  const t = mesh(new THREE.ConeGeometry(R(0.06, 0.12), R(0.25, 0.5), 4), rnd() > 0.5 ? 0x7aa84a : 0x9cc566, Math.cos(a) * r, 0.12, Math.sin(a) * r);
+  t.rotation.z = R(-0.3, 0.3); t.castShadow = false;
+}
+
+// ---------- cottage ----------
+const house = group(-2.4, 0, -2);
+house.rotation.y = 0.25;
+mesh(new THREE.BoxGeometry(3.8, 0.4, 4.4), 0x9b938a, 0, 0.2, 0, house);
+mesh(new THREE.BoxGeometry(3.4, 2.2, 4), 0xf3e4c6, 0, 1.5, 0, house);
+// timber beams
+for (const x of [-1.72, 1.72]) for (const z of [-2.02, 2.02]) mesh(new THREE.BoxGeometry(0.16, 2.2, 0.16), 0x6b4428, x, 1.5, z, house);
+for (const z of [-2.03, 2.03]) mesh(new THREE.BoxGeometry(3.5, 0.16, 0.12), 0x6b4428, 0, 2.55, z, house);
+// roof
+const roofShape = new THREE.Shape();
+roofShape.moveTo(-2.3, 0); roofShape.lineTo(0, 1.9); roofShape.lineTo(2.3, 0); roofShape.lineTo(-2.3, 0);
+const roofGeo = new THREE.ExtrudeGeometry(roofShape, { depth: 4.7, bevelEnabled: false });
+roofGeo.translate(0, 0, -2.35);
+mesh(roofGeo, 0xb5523b, 0, 2.55, 0, house);
+const gable = new THREE.Shape(); gable.moveTo(-1.7, 0); gable.lineTo(0, 1.4); gable.lineTo(1.7, 0); gable.lineTo(-1.7, 0);
+for (const z of [-2.0, 1.95]) { const g = new THREE.ExtrudeGeometry(gable, { depth: 0.05, bevelEnabled: false }); mesh(g, 0xead6b0, 0, 2.6, z, house); }
+// chimney
+mesh(new THREE.BoxGeometry(0.55, 1.4, 0.55), 0x8d7f74, 0.95, 3.6, -0.9, house);
+mesh(new THREE.BoxGeometry(0.7, 0.15, 0.7), 0x6f645b, 0.95, 4.35, -0.9, house);
+// door + step
+mesh(new THREE.BoxGeometry(0.85, 1.45, 0.1), 0x6b4428, 0.6, 1.12, 2.03, house);
+mesh(new THREE.SphereGeometry(0.05, 6, 4), 0xd9b25a, 0.88, 1.1, 2.1, house);
+mesh(new THREE.BoxGeometry(1.2, 0.18, 0.6), 0x9b938a, 0.6, 0.09, 2.45, house);
+// windows (warm glow)
+const glow = new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xffa040, emissiveIntensity: 1, flatShading: true });
+const windows = [[-0.7, 1.75, 2.03, 0], [1.71, 1.65, 0.6, Math.PI / 2], [1.71, 1.65, -1.1, Math.PI / 2], [-1.71, 1.65, -0.3, Math.PI / 2], [0, 3.15, 2.0, 0]];
+for (const [x, y, z, r] of windows) {
+  const w = group(x, y, z, house); w.rotation.y = r;
+  mesh(new THREE.BoxGeometry(0.7, 0.7, 0.08), glow, 0, 0, 0, w).castShadow = false;
+  mesh(new THREE.BoxGeometry(0.85, 0.1, 0.14), 0x6b4428, 0, -0.4, 0.02, w);
+  mesh(new THREE.BoxGeometry(0.06, 0.7, 0.1), 0x6b4428, 0, 0, 0.02, w);
+  mesh(new THREE.BoxGeometry(0.7, 0.06, 0.1), 0x6b4428, 0, 0, 0.02, w);
+}
+// flower box under front window
+mesh(new THREE.BoxGeometry(0.8, 0.18, 0.22), 0x8a5a36, -0.7, 1.28, 2.15, house);
+for (let i = 0; i < 4; i++) mesh(new THREE.IcosahedronGeometry(0.08, 0), [0xe86a6a, 0xf5c84a, 0xf09ac0, 0xe86a6a][i], -0.98 + i * 0.18, 1.43, 2.15, house);
+const doorLight = new THREE.PointLight(0xffa850, 0, 9, 1.6);
+doorLight.position.set(0.6, 2.1, 2.6); house.add(doorLight);
+
+// chimney smoke
+const smokeOrigin = new THREE.Vector3(0.95, 4.5, -0.9);
+house.localToWorld(smokeOrigin);
+const smokeMat = new THREE.MeshStandardMaterial({ color: 0xe8e2da, flatShading: true, transparent: true, opacity: 0.8, roughness: 1 });
+const puffs = [];
+for (let i = 0; i < 12; i++) {
+  const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), smokeMat.clone());
+  p.userData.t = i / 12; scene.add(p); puffs.push(p);
+}
+
+// ---------- goat shelter + hay ----------
+const shed = group(3.8, 0, -3.6);
+shed.rotation.y = -0.5;
+for (const [x, z, h] of [[-1.4, -0.9, 2.1], [1.4, -0.9, 2.1], [-1.4, 0.9, 1.6], [1.4, 0.9, 1.6]]) mesh(new THREE.BoxGeometry(0.18, h, 0.18), 0x7a5232, x, h / 2, z, shed);
+const shedRoof = mesh(new THREE.BoxGeometry(3.4, 0.14, 2.5), 0x9c6a3e, 0, 1.92, 0, shed);
+shedRoof.rotation.x = 0.27;
+mesh(new THREE.BoxGeometry(3, 1.3, 0.1), 0xa7774a, 0, 0.75, -0.92, shed);
+for (const [x, y, z, r] of [[-0.6, 0.3, -0.3, 0.1], [0.5, 0.3, -0.2, -0.15], [0, 0.85, -0.3, 0.3]]) {
+  const b = mesh(new THREE.BoxGeometry(0.95, 0.55, 0.6), 0xe6c164, x, y, z, shed); b.rotation.y = r;
+}
+
+// ---------- fence + pasture ----------
+const pasture = { x: 3.2, z: 2.4, r: 3.1 };
+const fenceMat = mat(0x8a6040);
+const posts = 16;
+for (let i = 0; i < posts; i++) {
+  const a1 = i / posts * Math.PI * 2, a2 = (i + 1) / posts * Math.PI * 2;
+  const p1 = new THREE.Vector3(pasture.x + Math.cos(a1) * pasture.r, 0, pasture.z + Math.sin(a1) * pasture.r);
+  const p2 = new THREE.Vector3(pasture.x + Math.cos(a2) * pasture.r, 0, pasture.z + Math.sin(a2) * pasture.r);
+  mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.95, 5), fenceMat, p1.x, 0.47, p1.z);
+  if (i === 9) continue; // gate gap facing the cottage
+  const len = p1.distanceTo(p2), mid = p1.clone().add(p2).multiplyScalar(0.5);
+  for (const y of [0.42, 0.75]) {
+    const rail = mesh(new THREE.BoxGeometry(0.06, 0.08, len + 0.05), fenceMat, mid.x, y, mid.z);
+    rail.lookAt(p2.x, y, p2.z);
+  }
+}
+
+// ---------- goats ----------
+function makeGoat(body, head, horn) {
+  const g = group(0, 0, 0);
+  mesh(jitter(new THREE.BoxGeometry(0.48, 0.46, 0.9, 1, 1, 2), 0.03), body, 0, 0.62, 0, g);
+  const neck = group(0, 0.78, 0.38, g);
+  mesh(new THREE.BoxGeometry(0.22, 0.32, 0.22), body, 0, 0.12, 0.06, neck).rotation.x = -0.4;
+  const h = group(0, 0.28, 0.16, neck);
+  mesh(new THREE.BoxGeometry(0.28, 0.28, 0.36), head, 0, 0, 0.1, h);
+  mesh(new THREE.BoxGeometry(0.2, 0.17, 0.12), 0x5a4a40, 0, -0.06, 0.32, h);
+  for (const s of [-1, 1]) {
+    const ear = mesh(new THREE.BoxGeometry(0.2, 0.06, 0.1), head, s * 0.2, 0.06, 0.02, h); ear.rotation.z = s * -0.4;
+    const hn = mesh(new THREE.ConeGeometry(0.04, 0.24, 4), horn, s * 0.08, 0.2, -0.04, h); hn.rotation.x = -0.6;
+    mesh(new THREE.SphereGeometry(0.03, 4, 3), 0x1d1712, s * 0.1, 0.04, 0.24, h);
+  }
+  mesh(new THREE.ConeGeometry(0.05, 0.16, 4), head, 0, -0.2, 0.26, h).rotation.x = Math.PI;
+  const legs = [];
+  for (const [x, z] of [[-0.15, 0.32], [0.15, 0.32], [-0.15, -0.32], [0.15, -0.32]]) {
+    const l = group(x, 0.44, z, g);
+    mesh(new THREE.BoxGeometry(0.1, 0.44, 0.1), body, 0, -0.22, 0, l);
+    mesh(new THREE.BoxGeometry(0.11, 0.08, 0.11), 0x3a2e26, 0, -0.42, 0, l);
+    legs.push(l);
+  }
+  const tail = mesh(new THREE.BoxGeometry(0.08, 0.18, 0.06), body, 0, 0.9, -0.46, g);
+  tail.rotation.x = -0.5;
+  g.scale.setScalar(0.85);
+  g.userData = { neck, legs, tail, target: new THREE.Vector3(), mode: 'idle', timer: R(0.5, 3), yaw: R(0, 6), phase: R(0, 6) };
+  return g;
+}
+const goats = [
+  makeGoat(0xf4efe6, 0xf4efe6, 0xc9b79c),
+  makeGoat(0xa8754a, 0xf0e6d6, 0xc9b79c),
+  makeGoat(0x3b332d, 0xf0e6d6, 0x8a7b68),
+  makeGoat(0xf4efe6, 0xd9c3a0, 0xc9b79c),
+];
+function pickTarget(v) { const a = R(0, Math.PI * 2), r = Math.sqrt(rnd()) * (pasture.r - 0.8); return v.set(pasture.x + Math.cos(a) * r, 0, pasture.z + Math.sin(a) * r); }
+for (const g of goats) { pickTarget(g.position); g.rotation.y = g.userData.yaw; }
+// a kid goat that follows its mother
+const kid = makeGoat(0xf4efe6, 0xf4efe6, 0xc9b79c); kid.scale.setScalar(0.5); kid.userData.follow = goats[0];
+kid.position.copy(goats[0].position).add(new THREE.Vector3(0.6, 0, 0.4));
+
+// ---------- trees ----------
+const trees = [];
+function pine(x, z, s = 1) {
+  const t = group(x, 0, z); t.scale.setScalar(s);
+  mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.8, 5), 0x6b4428, 0, 0.4, 0, t);
+  const cols = [0x2f6b4a, 0x3a7d52, 0x4b8f5a];
+  for (let i = 0; i < 3; i++) mesh(jitter(new THREE.ConeGeometry(1.1 - i * 0.28, 1.2, 7), 0.06), cols[i], 0, 1.1 + i * 0.7, 0, t).rotation.y = i;
+  t.userData.p = R(0, 6); trees.push(t);
+}
+function round(x, z, s = 1, col = 0x6fa64a) {
+  const t = group(x, 0, z); t.scale.setScalar(s);
+  mesh(new THREE.CylinderGeometry(0.12, 0.2, 1.2, 5), 0x6b4428, 0, 0.6, 0, t);
+  mesh(jitter(new THREE.IcosahedronGeometry(0.95, 0), 0.15), col, 0, 1.8, 0, t);
+  mesh(jitter(new THREE.IcosahedronGeometry(0.6, 0), 0.1), col, 0.45, 1.45, 0.3, t);
+  t.userData.p = R(0, 6); trees.push(t);
+}
+pine(-6.2, -4.2, 1.2); pine(-7.4, -1.2, 1); pine(-4.4, -6.2, 1.1); pine(6.8, -2.2, 0.95);
+pine(1.2, -6.9, 1.15); pine(-7.6, 2.4, 0.9); pine(-3.2, -7.6, 0.8);
+round(-0.6, -5.4, 1.05); round(6.4, -5.2, 0.95, 0xe0913a); round(7.3, 1.8, 0.9, 0x86b24e);
+round(-6.1, 5.4, 1, 0xd9702f); round(-2.6, 7.2, 0.85); round(6.6, 5.6, 0.8, 0xe8b23a);
+
+// ---------- rocks, flowers, path ----------
+for (const [x, z, s] of [[-5.3, -2.4, 0.5], [5.8, -0.4, 0.35], [-1, 7.8, 0.4], [4.4, 7, 0.5], [-7.8, -3.6, 0.35], [0.6, -3.4, 0.3]])
+  mesh(jitter(new THREE.DodecahedronGeometry(s, 0), s * 0.2), 0x9a958c, x, s * 0.4, z).rotation.set(R(0, 3), R(0, 3), 0);
+for (let i = 0; i < 40; i++) {
+  const a = R(0, Math.PI * 2), r = R(2, 8.2), x = Math.cos(a) * r, z = Math.sin(a) * r;
+  if (Math.hypot(x - pasture.x, z - pasture.z) < pasture.r + 0.3 || Math.hypot(x + 2.4, z + 2) < 3.2) continue;
+  mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.3, 3), 0x5d8c3a, x, 0.15, z).castShadow = false;
+  mesh(new THREE.IcosahedronGeometry(0.07, 0), [0xf5c84a, 0xffffff, 0xe86a6a, 0xb48ae0][i % 4], x, 0.32, z);
+}
+const stoneMat = mat(0xc8beb0);
+for (let i = 0; i < 9; i++) {
+  const t = i / 8, x = -1.5 + t * 2.4 + Math.sin(t * 4) * 0.4, z = 0.9 + t * 6.2;
+  const s = mesh(jitter(new THREE.CylinderGeometry(R(0.28, 0.38), 0.4, 0.08, 7), 0.04), stoneMat, x, 0.03, z);
+  s.rotation.y = R(0, 3); s.castShadow = false;
+}
+
+// ---------- pond ----------
+const pond = group(-4.6, 0, 3.4);
+const water = mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.06, 12), 0x5fa9c4, 0, 0.02, 0, pond, { roughness: 0.15, metalness: 0.1 });
+water.castShadow = false;
+for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; mesh(jitter(new THREE.DodecahedronGeometry(R(0.18, 0.28), 0), 0.04), 0xa8a299, Math.cos(a) * 1.85, 0.08, Math.sin(a) * 1.85, pond); }
+const pads = [];
+for (const [x, z] of [[0.5, 0.3], [-0.6, -0.5], [0.1, -0.9]]) {
+  const p = mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.02, 7, 1, false, 0, 5.6), 0x4f8f3e, x, 0.07, z, pond); p.castShadow = false; pads.push(p);
+}
+mesh(new THREE.IcosahedronGeometry(0.06, 0), 0xf6b5cf, 0.5, 0.12, 0.3, pond);
+for (let i = 0; i < 6; i++) { const a = R(2, 4.5); mesh(new THREE.CylinderGeometry(0.02, 0.03, R(0.6, 1), 4), 0x5d8c3a, Math.cos(a) * 1.5, 0.35, Math.sin(a) * 1.5, pond); }
+
+// ---------- cheese stand ----------
+const stand = group(1.6, 0, 6.2);
+stand.rotation.y = -0.35;
+for (const x of [-0.9, 0.9]) for (const z of [-0.35, 0.35]) mesh(new THREE.BoxGeometry(0.1, 0.8, 0.1), 0x7a5232, x, 0.4, z, stand);
+mesh(new THREE.BoxGeometry(2.1, 0.1, 0.95), 0x9c6a3e, 0, 0.82, 0, stand);
+for (const x of [-0.9, 0.9]) mesh(new THREE.BoxGeometry(0.08, 1.2, 0.08), 0x7a5232, x, 1.45, -0.4, stand);
+// striped awning
+for (let i = 0; i < 6; i++) {
+  const s = mesh(new THREE.BoxGeometry(0.38, 0.05, 1.1), i % 2 ? 0xf6efe2 : 0x5f8fbf, -0.95 + i * 0.38, 2.05, 0.05, stand);
+  s.rotation.x = 0.25;
+}
+const cheese = [[-0.6, 0, 0.32, 0.12], [0.05, 0, 0.28, 0.1], [0.6, 0, 0.22, 0.14], [0.05, 0.11, 0.2, 0.09]];
+for (const [x, yo, r, h] of cheese) mesh(new THREE.CylinderGeometry(r, r, h, 10), 0xf3e2b2, x, 0.87 + h / 2 + yo, 0.05, stand);
+const wedge = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 10, 1, false, 0, 1.2), 0xf3e2b2, -0.15, 0.92, 0.35, stand);
+mesh(new THREE.BoxGeometry(0.5, 0.35, 0.04), 0x3a2e26, 0.95, 0.45, 0.45, stand).rotation.z = 0.05;
+
+// ---------- lantern ----------
+const lamp = group(-0.4, 0, 3.4);
+mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.8, 6), 0x3a2e26, 0, 0.9, 0, lamp);
+mesh(new THREE.BoxGeometry(0.5, 0.05, 0.05), 0x3a2e26, 0.2, 1.75, 0, lamp);
+const lampGlass = mesh(new THREE.BoxGeometry(0.2, 0.26, 0.2), glow, 0.42, 1.55, 0, lamp);
+lampGlass.castShadow = false;
+mesh(new THREE.ConeGeometry(0.18, 0.14, 4), 0x3a2e26, 0.42, 1.75, 0, lamp).rotation.y = Math.PI / 4;
+const lampLight = new THREE.PointLight(0xffb060, 0, 7, 1.5);
+lampLight.position.set(0.42, 1.5, 0); lamp.add(lampLight);
+
+// ---------- clouds ----------
+const clouds = group(0, 0, 0);
+const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, roughness: 1, transparent: true, opacity: 0.95 });
+for (let i = 0; i < 6; i++) {
+  const a = i / 6 * Math.PI * 2, r = R(19, 25);
+  const c = group(Math.cos(a) * r, R(9, 13), Math.sin(a) * r, clouds);
+  c.scale.setScalar(0.75);
+  for (let j = 0; j < 4; j++) { const m = mesh(jitter(new THREE.IcosahedronGeometry(R(0.6, 1.1), 0), 0.12), cloudMat, j * 0.9 - 1.3, R(-0.2, 0.3), R(-0.4, 0.4), c); m.receiveShadow = false; }
+}
+
+// ---------- fireflies ----------
+const ffCount = 50, ffGeo = new THREE.BufferGeometry(), ffBase = [];
+for (let i = 0; i < ffCount; i++) { const a = R(0, Math.PI * 2), r = R(1, 8); ffBase.push([Math.cos(a) * r, R(0.3, 2.2), Math.sin(a) * r, R(0, 6)]); }
+ffGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(ffCount * 3), 3));
+const ffMat = new THREE.PointsMaterial({ color: 0xffe28a, size: 0.28, map: dot, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
+scene.add(new THREE.Points(ffGeo, ffMat));
+
+// ---------- time of day ----------
+const C = c => new THREE.Color(c);
+const presets = [
+  { top: C(0x6fb6e6), bottom: C(0xd6ecf2), hs: C(0xe6f4ff), hg: C(0x7a9a5a), hi: 1.15, sc: C(0xfff1d6), si: 2.6, sp: [10, 18, 8], win: 0.15, lamp: 0, ff: 0, stars: 0, exp: 1.0, smoke: C(0xf4f1ec) },
+  { top: C(0x5b6fa8), bottom: C(0xf7b48a), hs: C(0xffcfa6), hg: C(0x5e4f6a), hi: 0.85, sc: C(0xff9a5a), si: 2.0, sp: [16, 6, -6], win: 1.6, lamp: 6, ff: 0.5, stars: 0.15, exp: 1.05, smoke: C(0xe9d6cc) },
+  { top: C(0x0c1430), bottom: C(0x2b3566), hs: C(0x5a6cb0), hg: C(0x1a1f30), hi: 0.5, sc: C(0xa9bcff), si: 0.7, sp: [-8, 16, -10], win: 2.8, lamp: 14, ff: 1, stars: 1, exp: 1.15, smoke: C(0x8d93a8) },
+];
+let tod = 1, todTarget = 1;
+const tmp = { top: new THREE.Color(), bottom: new THREE.Color(), hs: new THREE.Color(), hg: new THREE.Color(), sc: new THREE.Color(), smoke: new THREE.Color() };
+function applyTod(t) {
+  const i = Math.min(Math.floor(t), 1), f = t - i, a = presets[i], b = presets[i + 1];
+  const L = k => a[k] + (b[k] - a[k]) * f;
+  for (const k in tmp) tmp[k].copy(a[k]).lerp(b[k], f);
+  skyMat.uniforms.top.value.copy(tmp.top); skyMat.uniforms.bottom.value.copy(tmp.bottom);
+  scene.fog.color.copy(tmp.bottom);
+  hemi.color.copy(tmp.hs); hemi.groundColor.copy(tmp.hg); hemi.intensity = L('hi');
+  sun.color.copy(tmp.sc); sun.intensity = L('si');
+  sun.position.set(a.sp[0] + (b.sp[0] - a.sp[0]) * f, a.sp[1] + (b.sp[1] - a.sp[1]) * f, a.sp[2] + (b.sp[2] - a.sp[2]) * f);
+  glow.emissiveIntensity = L('win');
+  doorLight.intensity = L('lamp'); lampLight.intensity = L('lamp');
+  ffMat.opacity = L('ff'); starMat.opacity = L('stars');
+  renderer.toneMappingExposure = L('exp');
+  for (const p of puffs) p.material.color.copy(tmp.smoke);
+  cloudMat.color.copy(tmp.smoke);
+}
+const btns = [...document.querySelectorAll('.bar button')];
+btns.forEach(b => b.addEventListener('click', () => {
+  todTarget = +b.dataset.t;
+  btns.forEach(o => o.setAttribute('aria-pressed', o === b));
+  if (reduce) tod = todTarget;
+}));
+const spinBtn = document.getElementById('spin');
+spinBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; spinBtn.setAttribute('aria-pressed', controls.autoRotate); });
+spinBtn.setAttribute('aria-pressed', controls.autoRotate);
+
+// ---------- animation ----------
+const clock = new THREE.Clock();
+const v = new THREE.Vector3();
+function updateGoat(g, dt, t) {
+  const u = g.userData;
+  let moving = false;
+  if (u.follow) {
+    v.copy(u.follow.position).add(new THREE.Vector3(Math.sin(u.follow.rotation.y + 2.4) * 0.7, 0, Math.cos(u.follow.rotation.y + 2.4) * 0.7));
+    const d = v.distanceTo(g.position);
+    if (d > 0.25) { u.target.copy(v); moving = true; }
+    u.mode = moving ? 'walk' : 'idle';
+  } else {
+    u.timer -= dt;
+    if (u.timer <= 0) {
+      const r = rnd();
+      u.mode = r < 0.45 ? 'walk' : r < 0.8 ? 'graze' : 'idle';
+      u.timer = u.mode === 'walk' ? 6 : R(2, 5);
+      if (u.mode === 'walk') pickTarget(u.target);
+    }
+    moving = u.mode === 'walk';
+  }
+  if (moving) {
+    const dx = u.target.x - g.position.x, dz = u.target.z - g.position.z, d = Math.hypot(dx, dz);
+    if (d < 0.1 && !u.follow) { u.mode = 'graze'; u.timer = R(2, 4); }
+    else {
+      const want = Math.atan2(dx, dz);
+      let diff = want - u.yaw; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      u.yaw += diff * Math.min(1, dt * 3);
+      const sp = (u.follow ? 0.9 : 0.55) * Math.max(0, Math.cos(diff));
+      g.position.x += Math.sin(u.yaw) * sp * dt; g.position.z += Math.cos(u.yaw) * sp * dt;
+    }
+  }
+  g.rotation.y = u.yaw;
+  const walk = u.mode === 'walk';
+  u.legs.forEach((l, i) => { const s = walk ? Math.sin(t * 9 + u.phase + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.5 : 0; l.rotation.x += (s - l.rotation.x) * Math.min(1, dt * 12); });
+  const neckTarget = u.mode === 'graze' ? 1.05 + Math.sin(t * 6 + u.phase) * 0.06 : Math.sin(t * 0.7 + u.phase) * 0.1;
+  u.neck.rotation.x += (neckTarget - u.neck.rotation.x) * Math.min(1, dt * 3);
+  u.tail.rotation.z = Math.sin(t * 8 + u.phase) * 0.3;
+  g.position.y = walk ? Math.abs(Math.sin(t * 9 + u.phase)) * 0.03 : 0;
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w < 600 ? 50 : 38;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if (Math.abs(tod - todTarget) > 0.001) tod += (todTarget - tod) * Math.min(1, dt * 1.6);
+  applyTod(tod);
+  if (!reduce) {
+    for (const g of goats) updateGoat(g, dt, t);
+    updateGoat(kid, dt, t);
+    for (const tr of trees) tr.rotation.z = Math.sin(t * 0.9 + tr.userData.p) * 0.025;
+    clouds.rotation.y = t * 0.012;
+    for (const f of floaters) f.position.y = f.userData.y + Math.sin(t * 0.6 + f.userData.p) * 0.25;
+    for (const p of pads) p.rotation.y += dt * 0.05;
+    for (const p of puffs) {
+      p.userData.t = (p.userData.t + dt * 0.12) % 1;
+      const k = p.userData.t;
+      p.position.set(smokeOrigin.x + Math.sin(k * 6 + t * 0.5) * 0.25 + k * 1.2, smokeOrigin.y + k * 3.2, smokeOrigin.z + k * 0.6);
+      p.scale.setScalar(0.4 + k * 1.6);
+      p.material.opacity = Math.sin(k * Math.PI) * 0.75;
+      p.rotation.set(k * 2, k * 3, 0);
+    }
+    const pos = ffGeo.attributes.position;
+    ffBase.forEach(([x, y, z, p], i) => pos.setXYZ(i, x + Math.sin(t * 0.5 + p) * 0.6, y + Math.sin(t * 1.3 + p * 2) * 0.3, z + Math.cos(t * 0.4 + p) * 0.6));
+    pos.needsUpdate = true;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+applyTod(tod);
+document.getElementById('load').style.opacity = 0;
+frame();
+</script>
+</body>
+</html>
