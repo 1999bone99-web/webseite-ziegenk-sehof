@@ -71,7 +71,8 @@ nav .links a:hover{color:var(--blue)}
 .btn:hover{background:#142f8c}
 .lnk{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 
-.strip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr);gap:6px;height:clamp(300px,52vw,640px)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.strip figure{aspect-ratio:4/3}
 .strip figure{margin:0;position:relative;overflow:hidden;background:var(--stone)}
 .strip figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 
@@ -131,7 +132,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   .disc span{display:none}.disc{padding:0 6px}
   .strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;height:auto}
   .strip figure:first-child{grid-column:1/-1;aspect-ratio:4/3}
-  .strip figure:not(:first-child){aspect-ratio:3/4}
+  .strip figure:not(:first-child){aspect-ratio:1}
   .dates li{grid-template-columns:minmax(0,1fr)}
   .dates .where,.dates a{grid-column:auto}
   .duo{grid-template-columns:minmax(0,1fr)}
@@ -177,9 +178,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     </div>
   </div>
   <div class="strip">
-    <figure><img src="img/trailer-afterwork.jpg" alt="Gäste an Biertischen vor dem Trailer von Tom's Ibiza beim After Work" style="object-position:40% 50%"><figcaption>After Work mit dem Trailer</figcaption></figure>
-    <figure><img src="img/1470338745628-171cf53de3a8-1200.jpg" alt="Platzhalter: Drink wird an der Theke garniert"><figcaption>Platzhalter</figcaption></figure>
-    <figure><img src="img/1527529482837-4698179dc6ce-1400.jpg" alt="Platzhalter: Gäste stoßen unter Lichterketten an"><figcaption>Platzhalter</figcaption></figure>
+    <figure><img src="img/trailer-theke.jpg" alt="Gäste stehen am Trailer von Tom's Ibiza, hinter der Theke wird gemixt"><figcaption>Am Trailer</figcaption></figure>
+    <figure><img src="img/trailer-anstossen.jpg" alt="Zwei Gäste stoßen vor dem Trailer an"><figcaption>Prost</figcaption></figure>
+    <figure><img src="img/trailer-afterwork.jpg" alt="Gäste an Biertischen vor dem Trailer von Tom's Ibiza beim After Work"><figcaption>After Work</figcaption></figure>
   </div>
 </header>
 
