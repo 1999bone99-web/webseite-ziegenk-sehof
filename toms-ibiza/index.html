@@ -73,6 +73,8 @@ nav .links a:hover{color:var(--blue)}
 
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .strip figure{aspect-ratio:4/3}
+.hero-strip{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-strip figure{aspect-ratio:auto;height:clamp(300px,42vw,580px)}
 .strip figure{margin:0;position:relative;overflow:hidden;background:var(--stone)}
 .strip figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 
@@ -133,6 +135,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   .strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;height:auto}
   .strip figure:first-child{grid-column:1/-1;aspect-ratio:4/3}
   .strip figure:not(:first-child){aspect-ratio:1}
+  .hero-strip{grid-template-columns:minmax(0,1fr)}
+  .hero-strip figure{height:auto;aspect-ratio:4/3}
+  .hero-strip figure:not(:first-child){display:none}
   .dates li{grid-template-columns:minmax(0,1fr)}
   .dates .where,.dates a{grid-column:auto}
   .duo{grid-template-columns:minmax(0,1fr)}
@@ -177,10 +182,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
       </div>
     </div>
   </div>
-  <div class="strip">
-    <figure><img src="img/trailer-theke.jpg" alt="Gäste stehen am Trailer von Tom's Ibiza, hinter der Theke wird gemixt"><figcaption>Am Trailer</figcaption></figure>
-    <figure><img src="img/trailer-anstossen.jpg" alt="Zwei Gäste stoßen vor dem Trailer an"><figcaption>Prost</figcaption></figure>
-    <figure><img src="img/trailer-afterwork.jpg" alt="Gäste an Biertischen vor dem Trailer von Tom's Ibiza beim After Work"><figcaption>After Work</figcaption></figure>
+  <div class="strip hero-strip">
+    <figure><img src="img/1527529482837-4698179dc6ce-1400.jpg" alt="Platzhalter: Gäste stoßen unter Lichterketten an"><figcaption>Platzhalter</figcaption></figure>
+    <figure><img src="img/1470338745628-171cf53de3a8-1200.jpg" alt="Platzhalter: Drink wird an der Theke garniert"><figcaption>Platzhalter</figcaption></figure>
   </div>
 </header>
 
@@ -208,6 +212,20 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
       <p class="rv">Wo der Trailer als Nächstes steht. Kurzfristige Änderungen stehen auf Instagram.</p>
     </div>
     <ul class="dates" id="dates"></ul>
+  </div>
+</section>
+
+<section class="x" id="unterwegs" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="wide rv">Unterwegs</h2>
+      <p class="rv">Ein paar Eindrücke von den letzten After Works mit dem Trailer.</p>
+    </div>
+  <div class="strip rv">
+    <figure><img src="img/trailer-theke.jpg" alt="Gäste stehen am Trailer von Tom's Ibiza, hinter der Theke wird gemixt"><figcaption>Am Trailer</figcaption></figure>
+    <figure><img src="img/trailer-anstossen.jpg" alt="Zwei Gäste stoßen vor dem Trailer an"><figcaption>Prost</figcaption></figure>
+    <figure><img src="img/trailer-afterwork.jpg" alt="Gäste an Biertischen vor dem Trailer von Tom's Ibiza beim After Work"><figcaption>After Work</figcaption></figure>
+  </div>
   </div>
 </section>
 
